@@ -1,40 +1,40 @@
 [
   {
-    "title": "Lost in Injection: Do Prompt-Injection Defenses Survive Translation?",
+    "title": "Lost in Injection: Multilingual Attacks on Prompt-Injection Defenses",
     "authors": [
       "Aman Behera"
     ],
-    "venue": "Lexsi AI Safety and Alignment Hackathon 2026 · Track 2a",
+    "venue": "Accepted (Oral) · SPF-LLM Workshop at AAAI 2027, Montréal 🇨🇦",
     "theme": "safety",
-    "url": "https://github.com/beingamanforever/Lost-in-injection",
+    "url": "lost-in-injection",
     "image": "assets/images/research/lost-in-injection.png",
     "image_alt": "Attack success and utility for the undefended model and three defenses trained on English, English plus high-resource, and English plus low-resource injections",
     "image_width": 0,
     "image_height": 0,
-    "desc": "Agents read text an attacker can write. I trained Meta-SecAlign's prompt-injection defense into Tiny Aya Global using English data only and attacked it in 18 language variants, scripts and code-mixes. It holds in every one, including languages and scripts never seen in training, but an attacker who tries many languages on the same case still gets through about one time in five. Adding low-resource injections to training lowers that to 14% with no loss in utility, and the transfer repeats on Tiny Aya Fire, Earth and Water and on Qwen3-4B.",
+    "desc": "We attacked eight prompt-injection defenses across seven models (Tiny Aya 3.35B to Meta-SecAlign-70B) in 11 languages, scripts and code-mixes, scoring 940,992 replies three ways. Weight-trained defenses transfer across unseen languages while Meta's Prompt Guard 2 collapses on Swahili (6–35%) and romanized Hindi (7–12%), standard prefix scorers miss up to 45 points of real hijacks, and low-resource DPO cuts worst-case cross-lingual ASR with zero utility drop on Tiny Aya.",
     "links": [
       {
-        "label": "Report",
-        "url": "https://github.com/beingamanforever/Lost-in-injection/blob/main/REPORT.md"
+        "label": "Project & film",
+        "url": "lost-in-injection"
       },
       {
-        "label": "Blog post",
-        "url": "blog/lost-in-injection"
-      },
-      {
-        "label": "Video",
-        "url": "https://huggingface.co/datasets/beingamanforever/lost-in-injection-model-outputs/blob/main/video/lost-in-injection-demo.mp4"
+        "label": "OpenReview",
+        "url": "https://openreview.net/forum?id=0I2gLI6Bug"
       },
       {
         "label": "Models",
-        "url": "https://huggingface.co/collections/beingamanforever/tiny-aya-global-hardened-against-prompt-injection-6af83c90c9b6f21539a70475"
+        "url": "https://huggingface.co/collections/beingamanforever/lost-in-injection-models"
       },
       {
         "label": "Code",
         "url": "https://github.com/beingamanforever/Lost-in-injection"
+      },
+      {
+        "label": "Sponsor / Partner",
+        "url": "lost-in-injection#collaborate"
       }
     ],
-    "short": "An English-only prompt-injection defense holds in 18 language variants; trying many languages per case still gets through 21% of the time, and low-resource training cuts that to 14%.",
+    "short": "Weight-trained defenses transfer across 11 languages while input filters collapse on Swahili & romanized Hindi, and standard scorers miss up to 45 points of hijacks.",
     "hover": "assets/media/lost-in-injection/hover.mp4"
   },
   {

@@ -177,4 +177,85 @@
             });
         });
     }
+
+    // Interactive collaboration track selector & copy buttons on project pages.
+    var trackCards = Array.prototype.slice.call(document.querySelectorAll("[data-track-card]"));
+    var mailBtn = document.getElementById("collab-mail-btn");
+    var chipsBox = document.getElementById("collab-selected-chips");
+    if (trackCards.length && mailBtn) {
+        var TRACK_DETAILS = {
+            "Ecosystem & Research Sponsorship": {
+                short: "Ecosystem Sponsorship",
+                bullet: "- AAAI-27 Montréal research sponsorship (Oral talk attribution, project page & developer showcase)"
+            },
+            "Compute & Scaling Partner": {
+                short: "Compute & Scaling",
+                bullet: "- GPU / inference compute partnership for follow-on multi-turn agentic runs & HF model/dataset badges"
+            },
+            "Applied Security & Evals": {
+                short: "Applied Security & Evals",
+                bullet: "- 18-variant multilingual guardrail/model evaluation, open-source eval integration, or Montréal technical briefing"
+            }
+        };
+        var syncMail = function () {
+            var chosen = trackCards.filter(function (c) { return c.getAttribute("aria-pressed") === "true"; });
+            if (!chosen.length) {
+                chosen = [trackCards[0]];
+            }
+            var keys = chosen.map(function (c) { return c.getAttribute("data-track-name"); });
+            var shorts = keys.map(function (k) { return TRACK_DETAILS[k] ? TRACK_DETAILS[k].short : k; });
+            var bullets = keys.map(function (k) { return TRACK_DETAILS[k] ? TRACK_DETAILS[k].bullet : "- " + k; });
+            trackCards.forEach(function (c) {
+                var on = c.getAttribute("aria-pressed") === "true";
+                var badge = c.querySelector(".tier-check");
+                if (badge) badge.textContent = on ? "Selected ✓" : "Select";
+            });
+            if (chipsBox) {
+                while (chipsBox.firstChild) chipsBox.removeChild(chipsBox.firstChild);
+                shorts.forEach(function (s) {
+                    var chip = document.createElement("span");
+                    chip.className = "track-chip";
+                    chip.textContent = s;
+                    chipsBox.appendChild(chip);
+                });
+            }
+            var subjectTag = chosen.length === 3 ? "Research Sponsorship, Compute & Applied Security" : shorts.join(" + ");
+            var subject = "AAAI-27 Research Partnership (" + subjectTag + ") — Lost in Injection";
+            var body = "Hi Aman,\n\nCongrats on the AAAI-27 Oral in Montréal for Lost in Injection!\n\nWe'd love to explore collaborating across:\n"
+                + bullets.join("\n")
+                + "\n\nOrganization / Team: \nScope & timeline: \n\nBest,\n";
+            mailBtn.href = "mailto:aman.behera.systems@gmail.com?subject=" + encodeURIComponent(subject) + "&body=" + encodeURIComponent(body);
+        };
+        trackCards.forEach(function (card) {
+            card.setAttribute("role", "button");
+            card.setAttribute("tabindex", "0");
+            var toggleCard = function () {
+                var now = card.getAttribute("aria-pressed") !== "true";
+                card.setAttribute("aria-pressed", String(now));
+                var anyOn = trackCards.some(function (c) { return c.getAttribute("aria-pressed") === "true"; });
+                if (!anyOn) card.setAttribute("aria-pressed", "true");
+                syncMail();
+            };
+            card.addEventListener("click", toggleCard);
+            card.addEventListener("keydown", function (e) {
+                if (e.key === "Enter" || e.key === " ") { e.preventDefault(); toggleCard(); }
+            });
+        });
+        syncMail();
+    }
+
+    document.querySelectorAll("[data-copy]").forEach(function (btn) {
+        var orig = btn.textContent;
+        btn.addEventListener("click", function () {
+            var val = btn.getAttribute("data-copy");
+            var target = val.charAt(0) === "#" ? document.querySelector(val) : null;
+            var text = target ? target.textContent : val;
+            if (navigator.clipboard && navigator.clipboard.writeText) {
+                navigator.clipboard.writeText(text).then(function () {
+                    btn.textContent = "Copied ✓";
+                    setTimeout(function () { btn.textContent = orig; }, 1800);
+                });
+            }
+        });
+    });
 })();

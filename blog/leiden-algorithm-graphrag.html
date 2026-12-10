@@ -27,9 +27,9 @@
     <link rel="shortcut icon" href="../assets/icons/favicon-32.png?v=4" type="image/png" sizes="32x32">
     <link rel="apple-touch-icon" href="../assets/icons/apple-touch-icon.png?v=4" sizes="180x180">
     <link rel="preload" href="../assets/fonts/geist-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
-    <link rel="stylesheet" href="../assets/css/style.css?v=16">
-    <script src="../assets/js/theme.js?v=16"></script>
-    <script src="../assets/js/site.js?v=16" defer></script>
+    <link rel="stylesheet" href="../assets/css/style.css?v=20">
+    <script src="../assets/js/theme.js?v=20"></script>
+    <script src="../assets/js/site.js?v=20" defer></script>
 </head>
 <body>
     <a class="skip-link" href="#main-content">Skip to content</a>
@@ -73,83 +73,55 @@
 <p>For GraphRAG, this becomes especially important. After documents are converted into a knowledge graph, the graph may contain thousands of entities and relationships. Leiden helps divide that graph into semantic clusters. Each cluster can then be summarized by an LLM, turning a messy knowledge graph into a layered map of meaning</p>
 <h2 id="graph-partitions-and-the-combinatorial-explosion">Graph partitions and the combinatorial explosion</h2>
 <p>A graph is a set of nodes and edges:</p>
-<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>G</mi><mo>=</mo><mo stretchy="false" form="prefix">(</mo><mi>V</mi><mo>,</mo><mi>E</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">
-G = (V, E)
-</annotation></semantics></math></p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>G</mi><mo>=</mo><mo stretchy="false" form="prefix">(</mo><mi>V</mi><mo>,</mo><mi>E</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">G = (V, E)</annotation></semantics></math></p>
 <p>where <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>V</mi><annotation encoding="application/x-tex">V</annotation></semantics></math> is the set of nodes and <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>E</mi><annotation encoding="application/x-tex">E</annotation></semantics></math> is the set of edges connecting them.</p>
 <p>A partition divides the graph into communities:</p>
-<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>C</mi><mo>=</mo><mo stretchy="false" form="prefix">{</mo><msub><mi>C</mi><mn>1</mn></msub><mo>,</mo><msub><mi>C</mi><mn>2</mn></msub><mo>,</mo><mi>…</mi><mo>,</mo><msub><mi>C</mi><mi>k</mi></msub><mo stretchy="false" form="postfix">}</mo></mrow><annotation encoding="application/x-tex">
-C = \{C_1, C_2, \dots, C_k\}
-</annotation></semantics></math></p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>C</mi><mo>=</mo><mo stretchy="false" form="prefix">{</mo><msub><mi>C</mi><mn>1</mn></msub><mo>,</mo><msub><mi>C</mi><mn>2</mn></msub><mo>,</mo><mi>…</mi><mo>,</mo><msub><mi>C</mi><mi>k</mi></msub><mo stretchy="false" form="postfix">}</mo></mrow><annotation encoding="application/x-tex">C = \{C_1, C_2, \dots, C_k\}</annotation></semantics></math></p>
 <p>Each node belongs to exactly one community.</p>
 <p>For example:</p>
-<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>C</mi><mo>=</mo><mo stretchy="false" form="prefix">{</mo><mo stretchy="false" form="prefix">{</mo><mn>0</mn><mo>,</mo><mn>1</mn><mo>,</mo><mn>2</mn><mo stretchy="false" form="postfix">}</mo><mo>,</mo><mo stretchy="false" form="prefix">{</mo><mn>3</mn><mo>,</mo><mn>4</mn><mo>,</mo><mn>5</mn><mo>,</mo><mn>6</mn><mo>,</mo><mn>7</mn><mo stretchy="false" form="postfix">}</mo><mo>,</mo><mo stretchy="false" form="prefix">{</mo><mn>8</mn><mo>,</mo><mn>9</mn><mo stretchy="false" form="postfix">}</mo><mo stretchy="false" form="postfix">}</mo></mrow><annotation encoding="application/x-tex">
-C = \{\{0,1,2\},\{3,4,5,6,7\},\{8,9\}\}
-</annotation></semantics></math></p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>C</mi><mo>=</mo><mo stretchy="false" form="prefix">{</mo><mo stretchy="false" form="prefix">{</mo><mn>0</mn><mo>,</mo><mn>1</mn><mo>,</mo><mn>2</mn><mo stretchy="false" form="postfix">}</mo><mo>,</mo><mo stretchy="false" form="prefix">{</mo><mn>3</mn><mo>,</mo><mn>4</mn><mo>,</mo><mn>5</mn><mo>,</mo><mn>6</mn><mo>,</mo><mn>7</mn><mo stretchy="false" form="postfix">}</mo><mo>,</mo><mo stretchy="false" form="prefix">{</mo><mn>8</mn><mo>,</mo><mn>9</mn><mo stretchy="false" form="postfix">}</mo><mo stretchy="false" form="postfix">}</mo></mrow><annotation encoding="application/x-tex">C = \{\{0,1,2\},\{3,4,5,6,7\},\{8,9\}\}</annotation></semantics></math></p>
 <p>This says nodes <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>0</mn><mo>,</mo><mn>1</mn><mo>,</mo><mn>2</mn></mrow><annotation encoding="application/x-tex">0,1,2</annotation></semantics></math> belong together, nodes <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>3</mn><mo>,</mo><mn>4</mn><mo>,</mo><mn>5</mn><mo>,</mo><mn>6</mn><mo>,</mo><mn>7</mn></mrow><annotation encoding="application/x-tex">3,4,5,6,7</annotation></semantics></math> belong together, and nodes <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>8</mn><mo>,</mo><mn>9</mn></mrow><annotation encoding="application/x-tex">8,9</annotation></semantics></math> form another group <img src="../assets/images/posts/leiden/fig-07.png" alt="image" /></p>
 <blockquote>
 <p>A partition is one possible way of saying: these nodes belong together</p>
 </blockquote>
 <p>The hard part is not defining a partition. The hard part is choosing the best one. Even a tiny graph can be divided in many different ways. The above graph can also be partitioned in this way:</p>
-<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>C</mi><mo>=</mo><mo stretchy="false" form="prefix">{</mo><mo stretchy="false" form="prefix">{</mo><mn>0</mn><mo>,</mo><mn>1</mn><mo>,</mo><mn>2</mn><mo stretchy="false" form="postfix">}</mo><mo>,</mo><mo stretchy="false" form="prefix">{</mo><mn>3</mn><mo>,</mo><mn>4</mn><mo>,</mo><mn>5</mn><mo>,</mo><mn>6</mn><mo>,</mo><mn>7</mn><mo stretchy="false" form="postfix">}</mo><mo>,</mo><mo stretchy="false" form="prefix">{</mo><mn>8</mn><mo>,</mo><mn>9</mn><mo stretchy="false" form="postfix">}</mo><mo stretchy="false" form="postfix">}</mo></mrow><annotation encoding="application/x-tex">
-C = \{\{0,1,2\},\{3,4,5,6,7\},\{8,9\}\}
-</annotation></semantics></math></p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>C</mi><mo>=</mo><mo stretchy="false" form="prefix">{</mo><mo stretchy="false" form="prefix">{</mo><mn>0</mn><mo>,</mo><mn>1</mn><mo>,</mo><mn>2</mn><mo stretchy="false" form="postfix">}</mo><mo>,</mo><mo stretchy="false" form="prefix">{</mo><mn>3</mn><mo>,</mo><mn>4</mn><mo>,</mo><mn>5</mn><mo>,</mo><mn>6</mn><mo>,</mo><mn>7</mn><mo stretchy="false" form="postfix">}</mo><mo>,</mo><mo stretchy="false" form="prefix">{</mo><mn>8</mn><mo>,</mo><mn>9</mn><mo stretchy="false" form="postfix">}</mo><mo stretchy="false" form="postfix">}</mo></mrow><annotation encoding="application/x-tex">C = \{\{0,1,2\},\{3,4,5,6,7\},\{8,9\}\}</annotation></semantics></math></p>
 <h2 id="the-first-problem-too-many-partitions">The first problem: Too many Partitions</h2>
 <p>Once we know what a partition is, the next question is:</p>
 <blockquote>
 <p>How many possible ways can we divide a graph?</p>
 </blockquote>
 <p>For a graph with <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>n</mi><annotation encoding="application/x-tex">n</annotation></semantics></math> nodes, the number of possible partitions is given by the Bell number:</p>
-<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>B</mi><mrow><mi>n</mi><mo>+</mo><mn>1</mn></mrow></msub><mo>=</mo><munderover><mo>∑</mo><mrow><mi>k</mi><mo>=</mo><mn>0</mn></mrow><mi>n</mi></munderover><mrow><mo stretchy="true" form="prefix">(</mo><mfrac linethickness="0"><mi>n</mi><mi>k</mi></mfrac><mo stretchy="true" form="postfix">)</mo></mrow><msub><mi>B</mi><mi>k</mi></msub></mrow><annotation encoding="application/x-tex">
-B_{n+1}=\sum_{k=0}^{n}{n\choose k}B_k
-</annotation></semantics></math></p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>B</mi><mrow><mi>n</mi><mo>+</mo><mn>1</mn></mrow></msub><mo>=</mo><munderover><mo>∑</mo><mrow><mi>k</mi><mo>=</mo><mn>0</mn></mrow><mi>n</mi></munderover><mrow><mo stretchy="true" form="prefix">(</mo><mfrac linethickness="0"><mi>n</mi><mi>k</mi></mfrac><mo stretchy="true" form="postfix">)</mo></mrow><msub><mi>B</mi><mi>k</mi></msub></mrow><annotation encoding="application/x-tex">B_{n+1}=\sum_{k=0}^{n}{n\choose k}B_k</annotation></semantics></math></p>
 <p>and this grows extremely fast. For a graph with <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>n</mi><annotation encoding="application/x-tex">n</annotation></semantics></math> nodes, the number of possible partitions is given by the Bell number: | Nodes | Possible partitions | |——|——| | 1 | 1 | | 2 | 2 | | 3 | 5 | | 4 | 15 | | 5 | 52 | | 6 | 203 | | 7 | 877 | | 8 | 4140 | | 9 | 21147 | | 10 | 115975 |</p>
 <p>So even before we talk about a large knowledge graph, brute force is already failing</p>
 <p>For GraphRAG, this matters because a knowledge graph may contain thousands of entities. Trying every possible grouping is impossible. Hence, we need a smarter way to search</p>
 <h2 id="the-second-problem-what-makes-a-parition-good">The second problem: What makes a parition good?</h2>
 <p>A first attempt might be simple:</p>
-<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mtext mathvariant="normal">Score</mtext><mo>=</mo><mfrac><mtext mathvariant="normal">edges inside communities</mtext><mtext mathvariant="normal">total edges</mtext></mfrac></mrow><annotation encoding="application/x-tex">
-\text{Score}=
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mtext mathvariant="normal">Score</mtext><mo>=</mo><mfrac><mtext mathvariant="normal">edges inside communities</mtext><mtext mathvariant="normal">total edges</mtext></mfrac></mrow><annotation encoding="application/x-tex">\text{Score}=
 \frac{\text{edges inside communities}}
-{\text{total edges}}
-</annotation></semantics></math> If most edges stay inside communities rather than crossing between them, the partition probably captures some meaningful structure in the graph. But this definition is still informal. To make it precise, we need a mathematical way to count how many edges remain inside a community. So let us simplify the fraction and derive it step by step</p>
+{\text{total edges}}</annotation></semantics></math> If most edges stay inside communities rather than crossing between them, the partition probably captures some meaningful structure in the graph. But this definition is still informal. To make it precise, we need a mathematical way to count how many edges remain inside a community. So let us simplify the fraction and derive it step by step</p>
 <p>Consider a graph (G) with:</p>
-<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">|</mo><mi>V</mi><mo stretchy="false" form="prefix">(</mo><mi>G</mi><mo stretchy="false" form="postfix">)</mo><mo stretchy="false" form="prefix">|</mo><mo>=</mo><mi>n</mi></mrow><annotation encoding="application/x-tex">
-|V(G)| = n
-</annotation></semantics></math></p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">|</mo><mi>V</mi><mo stretchy="false" form="prefix">(</mo><mi>G</mi><mo stretchy="false" form="postfix">)</mo><mo stretchy="false" form="prefix">|</mo><mo>=</mo><mi>n</mi></mrow><annotation encoding="application/x-tex">|V(G)| = n</annotation></semantics></math></p>
 <p>nodes and</p>
-<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">|</mo><mi>E</mi><mo stretchy="false" form="prefix">(</mo><mi>G</mi><mo stretchy="false" form="postfix">)</mo><mo stretchy="false" form="prefix">|</mo><mo>=</mo><mi>m</mi></mrow><annotation encoding="application/x-tex">
-|E(G)| = m
-</annotation></semantics></math></p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">|</mo><mi>E</mi><mo stretchy="false" form="prefix">(</mo><mi>G</mi><mo stretchy="false" form="postfix">)</mo><mo stretchy="false" form="prefix">|</mo><mo>=</mo><mi>m</mi></mrow><annotation encoding="application/x-tex">|E(G)| = m</annotation></semantics></math></p>
 <p>edges.</p>
 <p>We represent the graph using the adjacency matrix:</p>
-<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>A</mi><mrow><mi>u</mi><mi>v</mi></mrow></msub><mo>=</mo><mrow><mo stretchy="true" form="prefix">{</mo><mtable><mtr><mtd columnalign="left" style="text-align: left"><mn>1</mn></mtd><mtd columnalign="left" style="text-align: left"><mrow><mtext mathvariant="normal">if </mtext><mspace width="0.333em"></mspace></mrow><mi>u</mi><mrow><mspace width="0.333em"></mspace><mtext mathvariant="normal"> and </mtext><mspace width="0.333em"></mspace></mrow><mi>v</mi><mrow><mspace width="0.333em"></mspace><mtext mathvariant="normal"> are connected</mtext></mrow></mtd></mtr><mtr><mtd columnalign="left" style="text-align: left"><mn>0</mn></mtd><mtd columnalign="left" style="text-align: left"><mtext mathvariant="normal">otherwise</mtext></mtd></mtr></mtable></mrow></mrow><annotation encoding="application/x-tex">
-A_{uv}=
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>A</mi><mrow><mi>u</mi><mi>v</mi></mrow></msub><mo>=</mo><mrow><mo stretchy="true" form="prefix">{</mo><mtable><mtr><mtd columnalign="left" style="text-align: left"><mn>1</mn></mtd><mtd columnalign="left" style="text-align: left"><mrow><mtext mathvariant="normal">if </mtext><mspace width="0.333em"></mspace></mrow><mi>u</mi><mrow><mspace width="0.333em"></mspace><mtext mathvariant="normal"> and </mtext><mspace width="0.333em"></mspace></mrow><mi>v</mi><mrow><mspace width="0.333em"></mspace><mtext mathvariant="normal"> are connected</mtext></mrow></mtd></mtr><mtr><mtd columnalign="left" style="text-align: left"><mn>0</mn></mtd><mtd columnalign="left" style="text-align: left"><mtext mathvariant="normal">otherwise</mtext></mtd></mtr></mtable></mrow></mrow><annotation encoding="application/x-tex">A_{uv}=
 \begin{cases}
 1 &amp; \text{if } u \text{ and } v \text{ are connected} \\
 0 &amp; \text{otherwise}
-\end{cases}
-</annotation></semantics></math></p>
+\end{cases}</annotation></semantics></math></p>
 <p>Now suppose we focus on a single community <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>c</mi><annotation encoding="application/x-tex">c</annotation></semantics></math>. To count the edges that remain inside this community, we sum over every pair of nodes belonging to <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>c</mi><annotation encoding="application/x-tex">c</annotation></semantics></math>:</p>
-<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><munder><mo>∑</mo><mrow><mi>u</mi><mo>∈</mo><mi>c</mi></mrow></munder><munder><mo>∑</mo><mrow><mi>v</mi><mo>∈</mo><mi>c</mi></mrow></munder><msub><mi>A</mi><mrow><mi>u</mi><mi>v</mi></mrow></msub></mrow><annotation encoding="application/x-tex">
-\sum_{u\in c}\sum_{v\in c} A_{uv}
-</annotation></semantics></math></p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><munder><mo>∑</mo><mrow><mi>u</mi><mo>∈</mo><mi>c</mi></mrow></munder><munder><mo>∑</mo><mrow><mi>v</mi><mo>∈</mo><mi>c</mi></mrow></munder><msub><mi>A</mi><mrow><mi>u</mi><mi>v</mi></mrow></msub></mrow><annotation encoding="application/x-tex">\sum_{u\in c}\sum_{v\in c} A_{uv}</annotation></semantics></math></p>
 <p>This quantity counts all internal connections of the community. To convert this into a fraction of all edges in the graph, we divide by the total number of edge appearances. Since the graph is undirected:</p>
-<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>A</mi><mrow><mi>u</mi><mi>v</mi></mrow></msub><mo>=</mo><msub><mi>A</mi><mrow><mi>v</mi><mi>u</mi></mrow></msub></mrow><annotation encoding="application/x-tex">
-A_{uv}=A_{vu}
-</annotation></semantics></math></p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>A</mi><mrow><mi>u</mi><mi>v</mi></mrow></msub><mo>=</mo><msub><mi>A</mi><mrow><mi>v</mi><mi>u</mi></mrow></msub></mrow><annotation encoding="application/x-tex">A_{uv}=A_{vu}</annotation></semantics></math></p>
 <p>every edge appears twice in the adjacency matrix. So the fraction of edges inside community <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>c</mi><annotation encoding="application/x-tex">c</annotation></semantics></math> becomes:</p>
-<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>e</mi><mi>c</mi></msub><mo>=</mo><mfrac><mn>1</mn><mrow><mn>2</mn><mi>m</mi></mrow></mfrac><munder><mo>∑</mo><mrow><mi>u</mi><mo>∈</mo><mi>c</mi></mrow></munder><munder><mo>∑</mo><mrow><mi>v</mi><mo>∈</mo><mi>c</mi></mrow></munder><msub><mi>A</mi><mrow><mi>u</mi><mi>v</mi></mrow></msub></mrow><annotation encoding="application/x-tex">
-e_c=
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>e</mi><mi>c</mi></msub><mo>=</mo><mfrac><mn>1</mn><mrow><mn>2</mn><mi>m</mi></mrow></mfrac><munder><mo>∑</mo><mrow><mi>u</mi><mo>∈</mo><mi>c</mi></mrow></munder><munder><mo>∑</mo><mrow><mi>v</mi><mo>∈</mo><mi>c</mi></mrow></munder><msub><mi>A</mi><mrow><mi>u</mi><mi>v</mi></mrow></msub></mrow><annotation encoding="application/x-tex">e_c=
 \frac{1}{2m}
-\sum_{u\in c}\sum_{v\in c} A_{uv}
-</annotation></semantics></math></p>
+\sum_{u\in c}\sum_{v\in c} A_{uv}</annotation></semantics></math></p>
 <blockquote>
-<p>But there is a problem. If we put every node into one giant community, then every edge becomes an internal edge: <math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mtext mathvariant="normal">score</mtext><mo>=</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">
-\text{score}=1
-</annotation></semantics></math> So the naive score says the best partition is: <math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>C</mi><mo>=</mo><mo stretchy="false" form="prefix">{</mo><mi>V</mi><mo stretchy="false" form="postfix">}</mo></mrow><annotation encoding="application/x-tex">
-C=\{V\}
-</annotation></semantics></math></p>
+<p>But there is a problem. If we put every node into one giant community, then every edge becomes an internal edge: <math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mtext mathvariant="normal">score</mtext><mo>=</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">\text{score}=1</annotation></semantics></math> So the naive score says the best partition is: <math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>C</mi><mo>=</mo><mo stretchy="false" form="prefix">{</mo><mi>V</mi><mo stretchy="false" form="postfix">}</mo></mrow><annotation encoding="application/x-tex">C=\{V\}</annotation></semantics></math></p>
 </blockquote>
 <p>One giant community, and that is useless because large communities naturally contain many internal edges simply because they are large. So the real question becomes:</p>
 <blockquote>
@@ -158,12 +130,8 @@ C=\{V\}
 <p>That question leads us to <strong>modularity</strong>. &gt;Questions to ponder: <img src="../assets/images/posts/leiden/fig-17.png" alt="image" /> &gt; Which one is actually more meaningful? &gt; Even though the second has score (1.00), it tells us nothing, hence a score that rewards only internal edges will always prefer one giant community.</p>
 <p>Mark Newman’s key insight was that a good community structure is not simply one with many edges inside communities. That can happen just because the communities are large. A good partition should have more internal structure than we would <strong>expect by chance</strong> &gt; <img src="../assets/images/posts/leiden/fig-11.png" alt="image" /> This changes the problem.</p>
 <p>We are no longer asking:</p>
-<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mtext mathvariant="normal">How many edges are inside the communities?</mtext><annotation encoding="application/x-tex">
-\text{How many edges are inside the communities?}
-</annotation></semantics></math></p>
-<p>We are asking: <math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mtext mathvariant="normal">How surprising is this partition compared to random wiring?</mtext><annotation encoding="application/x-tex">
-\text{How surprising is this partition compared to random wiring?}
-</annotation></semantics></math></p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mtext mathvariant="normal">How many edges are inside the communities?</mtext><annotation encoding="application/x-tex">\text{How many edges are inside the communities?}</annotation></semantics></math></p>
+<p>We are asking: <math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mtext mathvariant="normal">How surprising is this partition compared to random wiring?</mtext><annotation encoding="application/x-tex">\text{How surprising is this partition compared to random wiring?}</annotation></semantics></math></p>
 <p>That difference is subtle, but extremely important. A good partition is not just one with many internal edges. A good partition has <strong>more internal structure than we would expect to appear by chance alone.</strong></p>
 <p><img src="../assets/images/posts/leiden/fig-18.png" alt="image" /></p>
 <table>
@@ -185,25 +153,13 @@ C=\{V\}
 </tbody>
 </table>
 <p>Now the question arises how do we define a good baseline? As we cannot compare against just any random graph. A totally random graph might change the number of edges or make high-degree nodes look ordinary. That would not be fair. So our random baseline must preserve the important properties of the original graph:</p>
-<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>n</mi><mo>=</mo><mtext mathvariant="normal">number of nodes</mtext></mrow><annotation encoding="application/x-tex">
-n = \text{number of nodes}
-</annotation></semantics></math></p>
-<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>m</mi><mo>=</mo><mtext mathvariant="normal">number of edges</mtext></mrow><annotation encoding="application/x-tex">
-m = \text{number of edges}
-</annotation></semantics></math></p>
-<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>k</mi><mi>v</mi></msub><mo>=</mo><mtext mathvariant="normal">degree of each node</mtext></mrow><annotation encoding="application/x-tex">
-k_v = \text{degree of each node}
-</annotation></semantics></math> # The configuration model and the random baseline</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>n</mi><mo>=</mo><mtext mathvariant="normal">number of nodes</mtext></mrow><annotation encoding="application/x-tex">n = \text{number of nodes}</annotation></semantics></math></p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>m</mi><mo>=</mo><mtext mathvariant="normal">number of edges</mtext></mrow><annotation encoding="application/x-tex">m = \text{number of edges}</annotation></semantics></math></p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>k</mi><mi>v</mi></msub><mo>=</mo><mtext mathvariant="normal">degree of each node</mtext></mrow><annotation encoding="application/x-tex">k_v = \text{degree of each node}</annotation></semantics></math> # The configuration model and the random baseline</p>
 <p>To know whether a community is meaningful, we must compare the graph against a fair random baseline. But the random graph cannot be completely arbitrary. It must preserve the important structural properties of the original graph:</p>
-<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>n</mi><mo>=</mo><mtext mathvariant="normal">number of nodes</mtext></mrow><annotation encoding="application/x-tex">
-n = \text{number of nodes}
-</annotation></semantics></math></p>
-<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>m</mi><mo>=</mo><mtext mathvariant="normal">number of edges</mtext></mrow><annotation encoding="application/x-tex">
-m = \text{number of edges}
-</annotation></semantics></math></p>
-<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>k</mi><mi>v</mi></msub><mo>=</mo><mrow><mtext mathvariant="normal">degree of node </mtext><mspace width="0.333em"></mspace></mrow><mi>v</mi></mrow><annotation encoding="application/x-tex">
-k_v = \text{degree of node } v
-</annotation></semantics></math></p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>n</mi><mo>=</mo><mtext mathvariant="normal">number of nodes</mtext></mrow><annotation encoding="application/x-tex">n = \text{number of nodes}</annotation></semantics></math></p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>m</mi><mo>=</mo><mtext mathvariant="normal">number of edges</mtext></mrow><annotation encoding="application/x-tex">m = \text{number of edges}</annotation></semantics></math></p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>k</mi><mi>v</mi></msub><mo>=</mo><mrow><mtext mathvariant="normal">degree of node </mtext><mspace width="0.333em"></mspace></mrow><mi>v</mi></mrow><annotation encoding="application/x-tex">k_v = \text{degree of node } v</annotation></semantics></math></p>
 <p>Otherwise the comparison would not be fair. A graph with completely different degree distributions would naturally produce different connectivity patterns. So instead of comparing against random wiring alone, we compare against a random graph that preserves the degree of every node. This leads us to the <strong>configuration model</strong>, also called the <strong>degree-preserving random graph</strong>.</p>
 <hr />
 <h3 id="the-stub-model">The Stub Model</h3>
@@ -234,16 +190,10 @@ k_v = \text{degree of node } v
 </ul>
 <p>Since every edge contributes two stubs, the graph contains: <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>2</mn><mi>m</mi></mrow><annotation encoding="application/x-tex">2m</annotation></semantics></math> total stubs. Now pick one stub from node (u). There are: <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>2</mn><mi>m</mi><mo>−</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">2m-1</annotation></semantics></math> <img src="../assets/images/posts/leiden/fig-03.png" alt="image" /></p>
 <p>possible stubs it could connect to. Out of those, exactly (k_v) belong to node (v). So the probability that one stub from (u) connects to node (v) is:</p>
-<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mfrac><msub><mi>k</mi><mi>v</mi></msub><mrow><mn>2</mn><mi>m</mi><mo>−</mo><mn>1</mn></mrow></mfrac><annotation encoding="application/x-tex">
-\frac{k_v}{2m-1}
-</annotation></semantics></math></p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mfrac><msub><mi>k</mi><mi>v</mi></msub><mrow><mn>2</mn><mi>m</mi><mo>−</mo><mn>1</mn></mrow></mfrac><annotation encoding="application/x-tex">\frac{k_v}{2m-1}</annotation></semantics></math></p>
 <p>But node <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>u</mi><annotation encoding="application/x-tex">u</annotation></semantics></math> has <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>k</mi><mi>u</mi></msub><annotation encoding="application/x-tex">k_u</annotation></semantics></math> opportunities to make such a connection. So the expected number of connections between <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>u</mi><annotation encoding="application/x-tex">u</annotation></semantics></math> and <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>v</mi><annotation encoding="application/x-tex">v</annotation></semantics></math> becomes:</p>
-<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi mathvariant="double-struck">𝔼</mi><mo stretchy="false" form="prefix">[</mo><msub><mi>A</mi><mrow><mi>u</mi><mi>v</mi></mrow></msub><mo stretchy="false" form="postfix">]</mo><mo>=</mo><mfrac><mrow><msub><mi>k</mi><mi>u</mi></msub><msub><mi>k</mi><mi>v</mi></msub></mrow><mrow><mn>2</mn><mi>m</mi><mo>−</mo><mn>1</mn></mrow></mfrac></mrow><annotation encoding="application/x-tex">
-\mathbb{E}[A_{uv}] = \frac{k_u k_v}{2m - 1}
-</annotation></semantics></math> which simplifies to:</p>
-<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi mathvariant="double-struck">𝔼</mi><mo stretchy="false" form="prefix">[</mo><msub><mi>A</mi><mrow><mi>u</mi><mi>v</mi></mrow></msub><mo stretchy="false" form="postfix">]</mo><mo>=</mo><mfrac><mrow><msub><mi>k</mi><mi>u</mi></msub><msub><mi>k</mi><mi>v</mi></msub></mrow><mrow><mn>2</mn><mi>m</mi><mo>−</mo><mn>1</mn></mrow></mfrac></mrow><annotation encoding="application/x-tex">
-\mathbb{E}[A_{uv}] = \frac{k_u k_v}{2m-1}
-</annotation></semantics></math></p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi mathvariant="double-struck">𝔼</mi><mo stretchy="false" form="prefix">[</mo><msub><mi>A</mi><mrow><mi>u</mi><mi>v</mi></mrow></msub><mo stretchy="false" form="postfix">]</mo><mo>=</mo><mfrac><mrow><msub><mi>k</mi><mi>u</mi></msub><msub><mi>k</mi><mi>v</mi></msub></mrow><mrow><mn>2</mn><mi>m</mi><mo>−</mo><mn>1</mn></mrow></mfrac></mrow><annotation encoding="application/x-tex">\mathbb{E}[A_{uv}] = \frac{k_u k_v}{2m - 1}</annotation></semantics></math> which simplifies to:</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi mathvariant="double-struck">𝔼</mi><mo stretchy="false" form="prefix">[</mo><msub><mi>A</mi><mrow><mi>u</mi><mi>v</mi></mrow></msub><mo stretchy="false" form="postfix">]</mo><mo>=</mo><mfrac><mrow><msub><mi>k</mi><mi>u</mi></msub><msub><mi>k</mi><mi>v</mi></msub></mrow><mrow><mn>2</mn><mi>m</mi><mo>−</mo><mn>1</mn></mrow></mfrac></mrow><annotation encoding="application/x-tex">\mathbb{E}[A_{uv}] = \frac{k_u k_v}{2m-1}</annotation></semantics></math></p>
 <p>PS: a more formal proof exists and for those who are interested here it is <img src="../assets/images/posts/leiden/fig-06.png" alt="image" /></p>
 <hr />
 <h3 id="why-this-matters">Why This Matters</h3>
@@ -255,26 +205,21 @@ k_v = \text{degree of node } v
 <p>This is extremely important. If two nodes both have very large degree, they are already likely to connect by chance. So modularity should not reward an edge simply because it exists.Instead, modularity rewards edges that appear <strong>more often than the degree-preserving random graph would predict.</strong></p>
 <h2 id="from-internal-edges-to-modularity">From Internal Edges to Modularity</h2>
 <p>Earlier, we defined the fraction of edges inside a community (c) as:</p>
-<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>e</mi><mi>c</mi></msub><mo>=</mo><mfrac><mn>1</mn><mrow><mn>2</mn><mi>m</mi></mrow></mfrac><munder><mo>∑</mo><mrow><mi>u</mi><mo>∈</mo><mi>c</mi></mrow></munder><munder><mo>∑</mo><mrow><mi>v</mi><mo>∈</mo><mi>c</mi></mrow></munder><msub><mi>A</mi><mrow><mi>u</mi><mi>v</mi></mrow></msub></mrow><annotation encoding="application/x-tex">
-e_c=
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>e</mi><mi>c</mi></msub><mo>=</mo><mfrac><mn>1</mn><mrow><mn>2</mn><mi>m</mi></mrow></mfrac><munder><mo>∑</mo><mrow><mi>u</mi><mo>∈</mo><mi>c</mi></mrow></munder><munder><mo>∑</mo><mrow><mi>v</mi><mo>∈</mo><mi>c</mi></mrow></munder><msub><mi>A</mi><mrow><mi>u</mi><mi>v</mi></mrow></msub></mrow><annotation encoding="application/x-tex">e_c=
 \frac{1}{2m}
 \sum_{u\in c}
 \sum_{v\in c}
-A_{uv}
-</annotation></semantics></math></p>
+A_{uv}</annotation></semantics></math></p>
 <p>Now we can compute the expected fraction of such edges in the random graph. Replacing <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>A</mi><mrow><mi>u</mi><mi>v</mi></mrow></msub><annotation encoding="application/x-tex">A_{uv}</annotation></semantics></math> with its expected value gives:</p>
-<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msubsup><mi>a</mi><mi>c</mi><mn>2</mn></msubsup><mo>=</mo><mfrac><mn>1</mn><mrow><mn>2</mn><mi>m</mi></mrow></mfrac><munder><mo>∑</mo><mrow><mi>u</mi><mo>∈</mo><mi>c</mi></mrow></munder><munder><mo>∑</mo><mrow><mi>v</mi><mo>∈</mo><mi>c</mi></mrow></munder><mfrac><mrow><msub><mi>k</mi><mi>u</mi></msub><msub><mi>k</mi><mi>v</mi></msub></mrow><mrow><mn>2</mn><mi>m</mi></mrow></mfrac></mrow><annotation encoding="application/x-tex">
-a_c^2 = \frac{1}{2m}
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msubsup><mi>a</mi><mi>c</mi><mn>2</mn></msubsup><mo>=</mo><mfrac><mn>1</mn><mrow><mn>2</mn><mi>m</mi></mrow></mfrac><munder><mo>∑</mo><mrow><mi>u</mi><mo>∈</mo><mi>c</mi></mrow></munder><munder><mo>∑</mo><mrow><mi>v</mi><mo>∈</mo><mi>c</mi></mrow></munder><mfrac><mrow><msub><mi>k</mi><mi>u</mi></msub><msub><mi>k</mi><mi>v</mi></msub></mrow><mrow><mn>2</mn><mi>m</mi></mrow></mfrac></mrow><annotation encoding="application/x-tex">a_c^2 = \frac{1}{2m}
 \sum_{u\in c}
 \sum_{v\in c}
-\frac{k_u k_v}{2m}
-</annotation></semantics></math></p>
+\frac{k_u k_v}{2m}</annotation></semantics></math></p>
 <p>where:</p>
-<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>a</mi><mi>c</mi></msub><mo>=</mo><mfrac><mn>1</mn><mrow><mn>2</mn><mi>m</mi></mrow></mfrac><munder><mo>∑</mo><mrow><mi>v</mi><mo>∈</mo><mi>c</mi></mrow></munder><msub><mi>k</mi><mi>v</mi></msub></mrow><annotation encoding="application/x-tex"> a_c =
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>a</mi><mi>c</mi></msub><mo>=</mo><mfrac><mn>1</mn><mrow><mn>2</mn><mi>m</mi></mrow></mfrac><munder><mo>∑</mo><mrow><mi>v</mi><mo>∈</mo><mi>c</mi></mrow></munder><msub><mi>k</mi><mi>v</mi></msub></mrow><annotation encoding="application/x-tex">a_c =
 \frac{1}{2m}
 \sum_{v\in c}
-k_v
-</annotation></semantics></math></p>
+k_v</annotation></semantics></math></p>
 <p>represents the fraction of all edge stubs attached to community <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>c</mi><annotation encoding="application/x-tex">c</annotation></semantics></math></p>
 <ul>
 <li><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>e</mi><mi>c</mi></msub><annotation encoding="application/x-tex">e_c</annotation></semantics></math> measures the actual internal connectivity</li>
@@ -306,24 +251,18 @@ k_v
 </table>
 <hr />
 <p>This finally leads us to modularity:</p>
-<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>Q</mi><mo stretchy="false" form="prefix">(</mo><mi>C</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><munder><mo>∑</mo><mrow><mi>c</mi><mo>∈</mo><mi>C</mi></mrow></munder><mrow><mo stretchy="true" form="prefix">(</mo><msub><mi>e</mi><mi>c</mi></msub><mo>−</mo><msubsup><mi>a</mi><mi>c</mi><mn>2</mn></msubsup><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">
-Q(C) =
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>Q</mi><mo stretchy="false" form="prefix">(</mo><mi>C</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><munder><mo>∑</mo><mrow><mi>c</mi><mo>∈</mo><mi>C</mi></mrow></munder><mrow><mo stretchy="true" form="prefix">(</mo><msub><mi>e</mi><mi>c</mi></msub><mo>−</mo><msubsup><mi>a</mi><mi>c</mi><mn>2</mn></msubsup><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">Q(C) =
 \sum_{c\in C}
 \left(
 e_c-a_c^2
-\right)
-</annotation></semantics></math></p>
-<p>or equivalently: <math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>Q</mi><mo stretchy="false" form="prefix">(</mo><mi>C</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mfrac><mn>1</mn><mrow><mn>2</mn><mi>m</mi></mrow></mfrac><munder><mo>∑</mo><mrow><mi>c</mi><mo>∈</mo><mi>C</mi></mrow></munder><munder><mo>∑</mo><mrow><mi>u</mi><mo>∈</mo><mi>c</mi></mrow></munder><munder><mo>∑</mo><mrow><mi>v</mi><mo>∈</mo><mi>c</mi></mrow></munder><mrow><mo stretchy="true" form="prefix">(</mo><msub><mi>A</mi><mrow><mi>u</mi><mi>v</mi></mrow></msub><mo>−</mo><mfrac><mrow><msub><mi>k</mi><mi>u</mi></msub><msub><mi>k</mi><mi>v</mi></msub></mrow><mrow><mn>2</mn><mi>m</mi></mrow></mfrac><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">
-Q(C)=\frac{1}{2m}\sum_{c\in C}\sum_{u\in c}\sum_{v\in c}\left(A_{uv}-\frac{k_u k_v}{2m}\right)
-</annotation></semantics></math> This is the central idea behind modularity:</p>
+\right)</annotation></semantics></math></p>
+<p>or equivalently: <math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>Q</mi><mo stretchy="false" form="prefix">(</mo><mi>C</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mfrac><mn>1</mn><mrow><mn>2</mn><mi>m</mi></mrow></mfrac><munder><mo>∑</mo><mrow><mi>c</mi><mo>∈</mo><mi>C</mi></mrow></munder><munder><mo>∑</mo><mrow><mi>u</mi><mo>∈</mo><mi>c</mi></mrow></munder><munder><mo>∑</mo><mrow><mi>v</mi><mo>∈</mo><mi>c</mi></mrow></munder><mrow><mo stretchy="true" form="prefix">(</mo><msub><mi>A</mi><mrow><mi>u</mi><mi>v</mi></mrow></msub><mo>−</mo><mfrac><mrow><msub><mi>k</mi><mi>u</mi></msub><msub><mi>k</mi><mi>v</mi></msub></mrow><mrow><mn>2</mn><mi>m</mi></mrow></mfrac><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">Q(C)=\frac{1}{2m}\sum_{c\in C}\sum_{u\in c}\sum_{v\in c}\left(A_{uv}-\frac{k_u k_v}{2m}\right)</annotation></semantics></math> This is the central idea behind modularity:</p>
 <blockquote>
 <p>A community is meaningful when it contains more internal structure than we would expect from random wiring alone.</p>
 </blockquote>
 <h2 id="from-modularity-to-optimisation-the-louvain-algorithm">From modularity to optimisation: the Louvain algorithm</h2>
 <p>We now have a precise quality function:</p>
-<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>Q</mi><mo stretchy="false" form="prefix">(</mo><mi>C</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mfrac><mn>1</mn><mrow><mn>2</mn><mi>m</mi></mrow></mfrac><munder><mo>∑</mo><mrow><mi>c</mi><mo>∈</mo><mi>C</mi></mrow></munder><munder><mo>∑</mo><mrow><mi>u</mi><mo>∈</mo><mi>c</mi></mrow></munder><munder><mo>∑</mo><mrow><mi>v</mi><mo>∈</mo><mi>c</mi></mrow></munder><mrow><mo stretchy="true" form="prefix">(</mo><msub><mi>A</mi><mrow><mi>u</mi><mi>v</mi></mrow></msub><mo>−</mo><mfrac><mrow><msub><mi>k</mi><mi>u</mi></msub><msub><mi>k</mi><mi>v</mi></msub></mrow><mrow><mn>2</mn><mi>m</mi></mrow></mfrac><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">
-Q(C)=\frac{1}{2m}\sum_{c\in C}\sum_{u\in c}\sum_{v\in c}\left(A_{uv}-\frac{k_u k_v}{2m}\right)
-</annotation></semantics></math></p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>Q</mi><mo stretchy="false" form="prefix">(</mo><mi>C</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mfrac><mn>1</mn><mrow><mn>2</mn><mi>m</mi></mrow></mfrac><munder><mo>∑</mo><mrow><mi>c</mi><mo>∈</mo><mi>C</mi></mrow></munder><munder><mo>∑</mo><mrow><mi>u</mi><mo>∈</mo><mi>c</mi></mrow></munder><munder><mo>∑</mo><mrow><mi>v</mi><mo>∈</mo><mi>c</mi></mrow></munder><mrow><mo stretchy="true" form="prefix">(</mo><msub><mi>A</mi><mrow><mi>u</mi><mi>v</mi></mrow></msub><mo>−</mo><mfrac><mrow><msub><mi>k</mi><mi>u</mi></msub><msub><mi>k</mi><mi>v</mi></msub></mrow><mrow><mn>2</mn><mi>m</mi></mrow></mfrac><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">Q(C)=\frac{1}{2m}\sum_{c\in C}\sum_{u\in c}\sum_{v\in c}\left(A_{uv}-\frac{k_u k_v}{2m}\right)</annotation></semantics></math></p>
 <p>But knowing how to <em>score</em> a partition does not yet tell us how to <em>find</em> a good one. There are <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>B</mi><mi>n</mi></msub><annotation encoding="application/x-tex">B_n</annotation></semantics></math> partitions of an <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>n</mi><annotation encoding="application/x-tex">n</annotation></semantics></math>-node graph (Bell numbers), and we already saw this grows faster than any algorithm can enumerate. We need a heuristic that climbs <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>Q</mi><annotation encoding="application/x-tex">Q</annotation></semantics></math> without examining every partition. The <strong>Louvain algorithm</strong> was, for a decade, the standard answer. Its design is elegant, it proceeds in two phases.</p>
 <h3 id="phase-1-local-moving">Phase 1: Local moving</h3>
 <p>Start with every node in its own community. Then repeat until nothing changes:</p>
@@ -331,9 +270,7 @@ Q(C)=\frac{1}{2m}\sum_{c\in C}\sum_{u\in c}\sum_{v\in c}\left(A_{uv}-\frac{k_u k
 <p>For each node (i), compute the change in modularity <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>D</mi><mi>e</mi><mi>l</mi><mi>t</mi><mi>a</mi><mi>Q</mi></mrow><annotation encoding="application/x-tex">Delta Q</annotation></semantics></math> for moving <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>i</mi><annotation encoding="application/x-tex">i</annotation></semantics></math> into each neighbouring community. Move <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>i</mi><annotation encoding="application/x-tex">i</annotation></semantics></math> to the community that maximises <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>D</mi><mi>e</mi><mi>l</mi><mi>t</mi><mi>a</mi><mi>Q</mi></mrow><annotation encoding="application/x-tex">Delta  Q</annotation></semantics></math> (and only if <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>D</mi><mi>e</mi><mi>l</mi><mi>t</mi><mi>a</mi><mi>Q</mi><mo>&gt;</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">Delta Q &gt; 0</annotation></semantics></math> )</p>
 </blockquote>
 <p>For an isolated node (i) being placed into community (C), the move-gain formula is:</p>
-<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi mathvariant="normal">Δ</mi><msub><mi>Q</mi><mrow><mi>i</mi><mo>→</mo><mi>C</mi></mrow></msub><mspace width="0.278em"></mspace><mo>=</mo><mspace width="0.278em"></mspace><mfrac><mn>1</mn><mrow><mn>2</mn><mi>m</mi></mrow></mfrac><mrow><mo stretchy="true" form="prefix">[</mo><mspace width="0.167em"></mspace><mn>2</mn><mspace width="0.167em"></mspace><msub><mi>k</mi><mrow><mi>i</mi><mo>,</mo><mi>C</mi></mrow></msub><mspace width="0.278em"></mspace><mo>−</mo><mspace width="0.278em"></mspace><mfrac><mrow><msub><mi>k</mi><mi>i</mi></msub><mo>⋅</mo><msub><mi mathvariant="normal">Σ</mi><mtext mathvariant="normal">tot</mtext></msub><mo stretchy="false" form="prefix">(</mo><mi>C</mi><mo stretchy="false" form="postfix">)</mo></mrow><mi>m</mi></mfrac><mspace width="0.167em"></mspace><mo stretchy="true" form="postfix">]</mo></mrow></mrow><annotation encoding="application/x-tex">
-\Delta Q_{i\to C} \;=\; \frac{1}{2m}\left[\,2\,k_{i,C} \;-\; \frac{k_i \cdot \Sigma_{\text{tot}}(C)}{m}\,\right]
-</annotation></semantics></math></p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi mathvariant="normal">Δ</mi><msub><mi>Q</mi><mrow><mi>i</mi><mo>→</mo><mi>C</mi></mrow></msub><mspace width="0.278em"></mspace><mo>=</mo><mspace width="0.278em"></mspace><mfrac><mn>1</mn><mrow><mn>2</mn><mi>m</mi></mrow></mfrac><mrow><mo stretchy="true" form="prefix">[</mo><mspace width="0.167em"></mspace><mn>2</mn><mspace width="0.167em"></mspace><msub><mi>k</mi><mrow><mi>i</mi><mo>,</mo><mi>C</mi></mrow></msub><mspace width="0.278em"></mspace><mo>−</mo><mspace width="0.278em"></mspace><mfrac><mrow><msub><mi>k</mi><mi>i</mi></msub><mo>⋅</mo><msub><mi mathvariant="normal">Σ</mi><mtext mathvariant="normal">tot</mtext></msub><mo stretchy="false" form="prefix">(</mo><mi>C</mi><mo stretchy="false" form="postfix">)</mo></mrow><mi>m</mi></mfrac><mspace width="0.167em"></mspace><mo stretchy="true" form="postfix">]</mo></mrow></mrow><annotation encoding="application/x-tex">\Delta Q_{i\to C} \;=\; \frac{1}{2m}\left[\,2\,k_{i,C} \;-\; \frac{k_i \cdot \Sigma_{\text{tot}}(C)}{m}\,\right]</annotation></semantics></math></p>
 <p>where:</p>
 <ul>
 <li><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>k</mi><mrow><mi>i</mi><mo>,</mo><mi>C</mi></mrow></msub><mo>=</mo><msub><mo>∑</mo><mrow><mi>v</mi><mo>∈</mo><mi>C</mi></mrow></msub><msub><mi>A</mi><mrow><mi>i</mi><mi>v</mi></mrow></msub></mrow><annotation encoding="application/x-tex">k_{i,C}=\sum_{v\in C} A_{iv}</annotation></semantics></math> is the total edge weight from <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>i</mi><annotation encoding="application/x-tex">i</annotation></semantics></math> into <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>C</mi><annotation encoding="application/x-tex">C</annotation></semantics></math>,</li>
@@ -341,13 +278,9 @@ Q(C)=\frac{1}{2m}\sum_{c\in C}\sum_{u\in c}\sum_{v\in c}\left(A_{uv}-\frac{k_u k
 <li><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>k</mi><mi>i</mi></msub><annotation encoding="application/x-tex">k_i</annotation></semantics></math> is the degree of <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>i</mi><annotation encoding="application/x-tex">i</annotation></semantics></math>.</li>
 </ul>
 <p>The intuition splits cleanly into two terms:</p>
-<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mfrac><mrow><mn>2</mn><msub><mi>k</mi><mrow><mi>i</mi><mo>,</mo><mi>C</mi></mrow></msub></mrow><mrow><mn>2</mn><mi>m</mi></mrow></mfrac><annotation encoding="application/x-tex">
-\frac{2k_{i,C}}{2m}
-</annotation></semantics></math></p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mfrac><mrow><mn>2</mn><msub><mi>k</mi><mrow><mi>i</mi><mo>,</mo><mi>C</mi></mrow></msub></mrow><mrow><mn>2</mn><mi>m</mi></mrow></mfrac><annotation encoding="application/x-tex">\frac{2k_{i,C}}{2m}</annotation></semantics></math></p>
 <p>is the <em>observed</em> coupling between <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>i</mi><annotation encoding="application/x-tex">i</annotation></semantics></math> and <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>C</mi><annotation encoding="application/x-tex">C</annotation></semantics></math>, and</p>
-<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mfrac><mrow><msub><mi>k</mi><mi>i</mi></msub><mspace width="0.167em"></mspace><msub><mi mathvariant="normal">Σ</mi><mtext mathvariant="normal">tot</mtext></msub><mo stretchy="false" form="prefix">(</mo><mi>C</mi><mo stretchy="false" form="postfix">)</mo></mrow><mrow><mn>2</mn><msup><mi>m</mi><mn>2</mn></msup></mrow></mfrac><annotation encoding="application/x-tex">
-\frac{k_i\,\Sigma_{\text{tot}}(C)}{2m^2}
-</annotation></semantics></math></p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mfrac><mrow><msub><mi>k</mi><mi>i</mi></msub><mspace width="0.167em"></mspace><msub><mi mathvariant="normal">Σ</mi><mtext mathvariant="normal">tot</mtext></msub><mo stretchy="false" form="prefix">(</mo><mi>C</mi><mo stretchy="false" form="postfix">)</mo></mrow><mrow><mn>2</mn><msup><mi>m</mi><mn>2</mn></msup></mrow></mfrac><annotation encoding="application/x-tex">\frac{k_i\,\Sigma_{\text{tot}}(C)}{2m^2}</annotation></semantics></math></p>
 <p>is the <em>expected</em> coupling under the configuration null model. We move <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>i</mi><annotation encoding="application/x-tex">i</annotation></semantics></math> into <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>C</mi><annotation encoding="application/x-tex">C</annotation></semantics></math> iff observed exceeds expected by the most.</p>
 <h3 id="phase-2-aggregation">Phase 2: Aggregation</h3>
 <p>Once no node wants to move, <strong>collapse each community into a single super-node</strong>. Edges between communities become weighted edges between super-nodes; edges within a community become self-loops on the super-node. The aggregated graph <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mi>G</mi><mo>′</mo></msup><annotation encoding="application/x-tex">G&#39;</annotation></semantics></math> is much smaller, but its modularity is identical to that of the partition we just found on <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>G</mi><annotation encoding="application/x-tex">G</annotation></semantics></math>.</p>
@@ -360,15 +293,11 @@ Q(C)=\frac{1}{2m}\sum_{c\in C}\sum_{u\in c}\sum_{v\in c}\left(A_{uv}-\frac{k_u k
 <p>This is not a numerical artefact. It happens routinely on real networks, and the disconnection can be arbitrarily severe.</p>
 <h3 id="a-minimal-example">A minimal example</h3>
 <p>Consider a community (C={a,b,c,d,e,f}) inside some larger graph, structured as two triangles bridged by a single node:</p>
-<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><munder><munder><mrow><mi>a</mi><mo>−</mo><mi>b</mi><mo>−</mo><mi>c</mi><mo>−</mo><mi>a</mi></mrow><mo accent="true">⏟</mo></munder><mrow><mrow><mtext mathvariant="normal">triangle </mtext><mspace width="0.333em"></mspace></mrow><msub><mi>T</mi><mn>1</mn></msub></mrow></munder><mspace width="0.278em"></mspace><mo>,</mo><mspace width="1.0em"></mspace><munder><munder><mrow><mi>d</mi><mo>−</mo><mi>e</mi><mo>−</mo><mi>f</mi><mo>−</mo><mi>d</mi></mrow><mo accent="true">⏟</mo></munder><mrow><mrow><mtext mathvariant="normal">triangle </mtext><mspace width="0.333em"></mspace></mrow><msub><mi>T</mi><mn>2</mn></msub></mrow></munder><mspace width="0.278em"></mspace><mo>,</mo><mspace width="1.0em"></mspace><mi>b</mi><mo>−</mo><mi>d</mi><mrow><mspace width="0.333em"></mspace><mtext mathvariant="normal"> is the only edge connecting </mtext><mspace width="0.333em"></mspace></mrow><msub><mi>T</mi><mn>1</mn></msub><mrow><mspace width="0.333em"></mspace><mtext mathvariant="normal"> and </mtext><mspace width="0.333em"></mspace></mrow><msub><mi>T</mi><mn>2</mn></msub><mi>.</mi></mrow><annotation encoding="application/x-tex">
-\underbrace{a-b-c-a}_{\text{triangle }T_1}\;,\quad
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><munder><munder><mrow><mi>a</mi><mo>−</mo><mi>b</mi><mo>−</mo><mi>c</mi><mo>−</mo><mi>a</mi></mrow><mo accent="true">⏟</mo></munder><mrow><mrow><mtext mathvariant="normal">triangle </mtext><mspace width="0.333em"></mspace></mrow><msub><mi>T</mi><mn>1</mn></msub></mrow></munder><mspace width="0.278em"></mspace><mo>,</mo><mspace width="1.0em"></mspace><munder><munder><mrow><mi>d</mi><mo>−</mo><mi>e</mi><mo>−</mo><mi>f</mi><mo>−</mo><mi>d</mi></mrow><mo accent="true">⏟</mo></munder><mrow><mrow><mtext mathvariant="normal">triangle </mtext><mspace width="0.333em"></mspace></mrow><msub><mi>T</mi><mn>2</mn></msub></mrow></munder><mspace width="0.278em"></mspace><mo>,</mo><mspace width="1.0em"></mspace><mi>b</mi><mo>−</mo><mi>d</mi><mrow><mspace width="0.333em"></mspace><mtext mathvariant="normal"> is the only edge connecting </mtext><mspace width="0.333em"></mspace></mrow><msub><mi>T</mi><mn>1</mn></msub><mrow><mspace width="0.333em"></mspace><mtext mathvariant="normal"> and </mtext><mspace width="0.333em"></mspace></mrow><msub><mi>T</mi><mn>2</mn></msub><mi>.</mi></mrow><annotation encoding="application/x-tex">\underbrace{a-b-c-a}_{\text{triangle }T_1}\;,\quad
 \underbrace{d-e-f-d}_{\text{triangle }T_2}\;,\quad
-b-d \text{ is the only edge connecting } T_1 \text{ and } T_2.
-</annotation></semantics></math></p>
+b-d \text{ is the only edge connecting } T_1 \text{ and } T_2.</annotation></semantics></math></p>
 <p>Within (C), node (b) is the <em>only</em> path between ({a,c}) and ({d,e,f}). Now suppose (b) also has strong external ties to some neighbouring community (C’), strong enough that:</p>
-<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi mathvariant="normal">Δ</mi><msub><mi>Q</mi><mrow><mi>b</mi><mo>→</mo><msup><mi>C</mi><mo>′</mo></msup></mrow></msub><mspace width="0.278em"></mspace><mo>&gt;</mo><mspace width="0.278em"></mspace><mn>0</mn><mi>.</mi></mrow><annotation encoding="application/x-tex">
-\Delta Q_{b \to C&#39;} \;&gt;\; 0.
-</annotation></semantics></math></p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi mathvariant="normal">Δ</mi><msub><mi>Q</mi><mrow><mi>b</mi><mo>→</mo><msup><mi>C</mi><mo>′</mo></msup></mrow></msub><mspace width="0.278em"></mspace><mo>&gt;</mo><mspace width="0.278em"></mspace><mn>0</mn><mi>.</mi></mrow><annotation encoding="application/x-tex">\Delta Q_{b \to C&#39;} \;&gt;\; 0.</annotation></semantics></math></p>
 <p>Louvain dutifully moves <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>b</mi><annotation encoding="application/x-tex">b</annotation></semantics></math> out of <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>C</mi><annotation encoding="application/x-tex">C</annotation></semantics></math> and into <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mi>C</mi><mo>′</mo></msup><annotation encoding="application/x-tex">C&#39;</annotation></semantics></math>. The remaining community {<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>C</mi><annotation encoding="application/x-tex">C</annotation></semantics></math> - <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>b</mi><annotation encoding="application/x-tex">b</annotation></semantics></math>} = {a,c,d,e,f}) is still labelled the same community, but it is now <strong>disconnected</strong>: there is no path from <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>a</mi><annotation encoding="application/x-tex">a</annotation></semantics></math> to <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>d</mi><annotation encoding="application/x-tex">d</annotation></semantics></math> using only nodes in <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>C</mi><annotation encoding="application/x-tex">C</annotation></semantics></math>.</p>
 <p>The crucial observation: at no point during Phase 1 does Louvain check connectivity. Modularity only cares about edge counts and degree expectations; it has no opinion on whether a community is one piece or many.</p>
 <h3 id="why-this-matters-for-graphrag">Why this matters for GraphRAG</h3>
@@ -388,14 +317,10 @@ b-d \text{ is the only edge connecting } T_1 \text{ and } T_2.
 <li><strong>Well-connectedness:</strong> the candidate sub-community must remain sufficiently connected to the rest of <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>C</mi><annotation encoding="application/x-tex">C</annotation></semantics></math>.</li>
 </ul>
 <p>Formally, Leiden requires:</p>
-<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>E</mi><mo stretchy="false" form="prefix">(</mo><mi>S</mi><mo>,</mo><mi>C</mi><mo>−</mo><mi>S</mi><mo stretchy="false" form="postfix">)</mo><mo>≥</mo><mi>γ</mi><mo stretchy="false" form="prefix">|</mo><mi>S</mi><mo stretchy="false" form="prefix">|</mo><mo stretchy="false" form="prefix">|</mo><mi>C</mi><mo>−</mo><mi>S</mi><mo stretchy="false" form="prefix">|</mo></mrow><annotation encoding="application/x-tex">
-E(S,C-S)\geq \gamma |S||C-S|
-</annotation></semantics></math></p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>E</mi><mo stretchy="false" form="prefix">(</mo><mi>S</mi><mo>,</mo><mi>C</mi><mo>−</mo><mi>S</mi><mo stretchy="false" form="postfix">)</mo><mo>≥</mo><mi>γ</mi><mo stretchy="false" form="prefix">|</mo><mi>S</mi><mo stretchy="false" form="prefix">|</mo><mo stretchy="false" form="prefix">|</mo><mi>C</mi><mo>−</mo><mi>S</mi><mo stretchy="false" form="prefix">|</mo></mrow><annotation encoding="application/x-tex">E(S,C-S)\geq \gamma |S||C-S|</annotation></semantics></math></p>
 <p>where <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>E</mi><mo stretchy="false" form="prefix">(</mo><mi>S</mi><mo>,</mo><mi>C</mi><mo>−</mo><mi>S</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">E(S,C-S)</annotation></semantics></math> denotes the total edge weight between <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>S</mi><annotation encoding="application/x-tex">S</annotation></semantics></math> and the rest of the community, and <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>γ</mi><annotation encoding="application/x-tex">\gamma</annotation></semantics></math> controls how strongly connected the partition must remain.</p>
 <p>Among all valid merges, Leiden does not choose greedily. Instead, it samples a merge with probability proportional to:</p>
-<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mrow><mi mathvariant="normal">exp</mi><mo>&#8289;</mo></mrow><mo stretchy="false" form="prefix">(</mo><mi mathvariant="normal">Δ</mi><mi>Q</mi><mi>/</mi><mi>θ</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">
-\exp(\Delta Q / \theta)
-</annotation></semantics></math></p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mrow><mi mathvariant="normal">exp</mi><mo>&#8289;</mo></mrow><mo stretchy="false" form="prefix">(</mo><mi mathvariant="normal">Δ</mi><mi>Q</mi><mi>/</mi><mi>θ</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">\exp(\Delta Q / \theta)</annotation></semantics></math></p>
 <p>where <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi mathvariant="normal">Δ</mi><mi>Q</mi></mrow><annotation encoding="application/x-tex">\Delta Q</annotation></semantics></math> is the modularity gain and <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>θ</mi><annotation encoding="application/x-tex">\theta</annotation></semantics></math> is a small temperature parameter. This randomness is intentional. Purely greedy optimization tends to lock in early decisions and miss better local refinements, while probabilistic selection allows Leiden to explore more of the nearby partition landscape before aggregation.</p>
 <h3 id="why-this-fixes-louvains-bug">Why this fixes Louvain’s bug</h3>
 <p>Crucially, after refinement, <strong>every refined sub-community is by construction internally connected</strong>, it was built by merging singletons under a well-connectedness rule, so disconnection is impossible. When we then aggregate, the super-nodes correspond to <em>refined</em> sub-communities, not to the original Louvain communities. The disconnected-community failure mode cannot survive into the aggregated graph.</p>
@@ -469,45 +394,25 @@ return P</code></pre>
 <h2 id="the-graph">The Graph</h2>
 <p>We begin with a weighted graph containing five nodes.</p>
 <p>The graph has:</p>
-<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>m</mi><mo>=</mo><mn>15</mn><mspace width="1.0em"></mspace><mo>⇒</mo><mspace width="1.0em"></mspace><mn>2</mn><mi>m</mi><mo>=</mo><mn>30</mn></mrow><annotation encoding="application/x-tex">
-m=15
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>m</mi><mo>=</mo><mn>15</mn><mspace width="1.0em"></mspace><mo>⇒</mo><mspace width="1.0em"></mspace><mn>2</mn><mi>m</mi><mo>=</mo><mn>30</mn></mrow><annotation encoding="application/x-tex">m=15
 \quad\Rightarrow\quad
-2m=30
-</annotation></semantics></math></p>
+2m=30</annotation></semantics></math></p>
 <p>The node degrees are:</p>
-<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>k</mi><mn>0</mn></msub><mo>=</mo><mn>5</mn><mo>,</mo><mspace width="1.0em"></mspace><msub><mi>k</mi><mn>1</mn></msub><mo>=</mo><mn>6</mn><mo>,</mo><mspace width="1.0em"></mspace><msub><mi>k</mi><mn>2</mn></msub><mo>=</mo><mn>8</mn><mo>,</mo><mspace width="1.0em"></mspace><msub><mi>k</mi><mn>3</mn></msub><mo>=</mo><mn>5</mn><mo>,</mo><mspace width="1.0em"></mspace><msub><mi>k</mi><mn>4</mn></msub><mo>=</mo><mn>6</mn></mrow><annotation encoding="application/x-tex">
-k_0=5,\quad
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>k</mi><mn>0</mn></msub><mo>=</mo><mn>5</mn><mo>,</mo><mspace width="1.0em"></mspace><msub><mi>k</mi><mn>1</mn></msub><mo>=</mo><mn>6</mn><mo>,</mo><mspace width="1.0em"></mspace><msub><mi>k</mi><mn>2</mn></msub><mo>=</mo><mn>8</mn><mo>,</mo><mspace width="1.0em"></mspace><msub><mi>k</mi><mn>3</mn></msub><mo>=</mo><mn>5</mn><mo>,</mo><mspace width="1.0em"></mspace><msub><mi>k</mi><mn>4</mn></msub><mo>=</mo><mn>6</mn></mrow><annotation encoding="application/x-tex">k_0=5,\quad
 k_1=6,\quad
 k_2=8,\quad
 k_3=5,\quad
-k_4=6
-</annotation></semantics></math> <img src="../assets/images/posts/leiden/fig-05.png" alt="image" /></p>
+k_4=6</annotation></semantics></math> <img src="../assets/images/posts/leiden/fig-05.png" alt="image" /></p>
 <p>The weighted edges are:</p>
-<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>A</mi><mrow><mn>0</mn><mo>,</mo><mn>1</mn></mrow></msub><mo>=</mo><mn>4</mn></mrow><annotation encoding="application/x-tex">
-A_{0,1}=4
-</annotation></semantics></math></p>
-<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>A</mi><mrow><mn>0</mn><mo>,</mo><mn>2</mn></mrow></msub><mo>=</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">
-A_{0,2}=1
-</annotation></semantics></math></p>
-<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>A</mi><mrow><mn>1</mn><mo>,</mo><mn>2</mn></mrow></msub><mo>=</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">
-A_{1,2}=1
-</annotation></semantics></math></p>
-<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>A</mi><mrow><mn>1</mn><mo>,</mo><mn>3</mn></mrow></msub><mo>=</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">
-A_{1,3}=1
-</annotation></semantics></math></p>
-<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>A</mi><mrow><mn>2</mn><mo>,</mo><mn>3</mn></mrow></msub><mo>=</mo><mn>2</mn></mrow><annotation encoding="application/x-tex">
-A_{2,3}=2
-</annotation></semantics></math></p>
-<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>A</mi><mrow><mn>2</mn><mo>,</mo><mn>4</mn></mrow></msub><mo>=</mo><mn>4</mn></mrow><annotation encoding="application/x-tex">
-A_{2,4}=4
-</annotation></semantics></math></p>
-<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>A</mi><mrow><mn>3</mn><mo>,</mo><mn>4</mn></mrow></msub><mo>=</mo><mn>2</mn></mrow><annotation encoding="application/x-tex">
-A_{3,4}=2
-</annotation></semantics></math></p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>A</mi><mrow><mn>0</mn><mo>,</mo><mn>1</mn></mrow></msub><mo>=</mo><mn>4</mn></mrow><annotation encoding="application/x-tex">A_{0,1}=4</annotation></semantics></math></p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>A</mi><mrow><mn>0</mn><mo>,</mo><mn>2</mn></mrow></msub><mo>=</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">A_{0,2}=1</annotation></semantics></math></p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>A</mi><mrow><mn>1</mn><mo>,</mo><mn>2</mn></mrow></msub><mo>=</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">A_{1,2}=1</annotation></semantics></math></p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>A</mi><mrow><mn>1</mn><mo>,</mo><mn>3</mn></mrow></msub><mo>=</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">A_{1,3}=1</annotation></semantics></math></p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>A</mi><mrow><mn>2</mn><mo>,</mo><mn>3</mn></mrow></msub><mo>=</mo><mn>2</mn></mrow><annotation encoding="application/x-tex">A_{2,3}=2</annotation></semantics></math></p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>A</mi><mrow><mn>2</mn><mo>,</mo><mn>4</mn></mrow></msub><mo>=</mo><mn>4</mn></mrow><annotation encoding="application/x-tex">A_{2,4}=4</annotation></semantics></math></p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>A</mi><mrow><mn>3</mn><mo>,</mo><mn>4</mn></mrow></msub><mo>=</mo><mn>2</mn></mrow><annotation encoding="application/x-tex">A_{3,4}=2</annotation></semantics></math></p>
 <p>Initially, every node starts in its own community:</p>
-<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>C</mi><mo>=</mo><mo stretchy="false" form="prefix">{</mo><mo stretchy="false" form="prefix">{</mo><mn>0</mn><mo stretchy="false" form="postfix">}</mo><mo>,</mo><mo stretchy="false" form="prefix">{</mo><mn>1</mn><mo stretchy="false" form="postfix">}</mo><mo>,</mo><mo stretchy="false" form="prefix">{</mo><mn>2</mn><mo stretchy="false" form="postfix">}</mo><mo>,</mo><mo stretchy="false" form="prefix">{</mo><mn>3</mn><mo stretchy="false" form="postfix">}</mo><mo>,</mo><mo stretchy="false" form="prefix">{</mo><mn>4</mn><mo stretchy="false" form="postfix">}</mo><mo stretchy="false" form="postfix">}</mo></mrow><annotation encoding="application/x-tex">
-C=\{\{0\},\{1\},\{2\},\{3\},\{4\}\}
-</annotation></semantics></math></p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>C</mi><mo>=</mo><mo stretchy="false" form="prefix">{</mo><mo stretchy="false" form="prefix">{</mo><mn>0</mn><mo stretchy="false" form="postfix">}</mo><mo>,</mo><mo stretchy="false" form="prefix">{</mo><mn>1</mn><mo stretchy="false" form="postfix">}</mo><mo>,</mo><mo stretchy="false" form="prefix">{</mo><mn>2</mn><mo stretchy="false" form="postfix">}</mo><mo>,</mo><mo stretchy="false" form="prefix">{</mo><mn>3</mn><mo stretchy="false" form="postfix">}</mo><mo>,</mo><mo stretchy="false" form="prefix">{</mo><mn>4</mn><mo stretchy="false" form="postfix">}</mo><mo stretchy="false" form="postfix">}</mo></mrow><annotation encoding="application/x-tex">C=\{\{0\},\{1\},\{2\},\{3\},\{4\}\}</annotation></semantics></math></p>
 <p>The algorithm now asks:</p>
 <blockquote>
 <p>Which local move increases modularity the most?</p>
@@ -518,66 +423,44 @@ C=\{\{0\},\{1\},\{2\},\{3\},\{4\}\}
 <p>It computes the modularity gain obtained by joining each neighboring node. <img src="../assets/images/posts/leiden/fig-08.png" alt="image" /></p>
 <hr />
 <h4 id="option-1-join-node-0">Option 1: Join Node 0</h4>
-<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>Q</mi><mrow><mn>2</mn><mo stretchy="false" form="prefix">|</mo><mn>0</mn></mrow></msub><mo>=</mo><mfrac><mn>1</mn><mn>30</mn></mfrac><mrow><mo stretchy="true" form="prefix">(</mo><mn>1</mn><mo>−</mo><mfrac><mrow><mn>8</mn><mo>⋅</mo><mn>5</mn></mrow><mn>30</mn></mfrac><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mi>−</mi><mn>0.011</mn></mrow><annotation encoding="application/x-tex">
-Q_{2|0}= \frac{1}{30} \left(1-\frac{8\cdot5}{30}\right) =
--0.011
-</annotation></semantics></math></p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>Q</mi><mrow><mn>2</mn><mo stretchy="false" form="prefix">|</mo><mn>0</mn></mrow></msub><mo>=</mo><mfrac><mn>1</mn><mn>30</mn></mfrac><mrow><mo stretchy="true" form="prefix">(</mo><mn>1</mn><mo>−</mo><mfrac><mrow><mn>8</mn><mo>⋅</mo><mn>5</mn></mrow><mn>30</mn></mfrac><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mi>−</mi><mn>0.011</mn></mrow><annotation encoding="application/x-tex">Q_{2|0}= \frac{1}{30} \left(1-\frac{8\cdot5}{30}\right) =
+-0.011</annotation></semantics></math></p>
 <p>This move produces negative gain.</p>
 <p>So joining node (0) is not attractive.</p>
 <hr />
 <h4 id="option-2-join-node-3">Option 2: Join Node 3</h4>
-<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>Q</mi><mrow><mn>2</mn><mo stretchy="false" form="prefix">|</mo><mn>3</mn></mrow></msub><mo>=</mo><mfrac><mn>1</mn><mn>30</mn></mfrac><mrow><mo stretchy="true" form="prefix">(</mo><mn>2</mn><mo>−</mo><mfrac><mrow><mn>8</mn><mo>⋅</mo><mn>5</mn></mrow><mn>30</mn></mfrac><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mn>0.022</mn></mrow><annotation encoding="application/x-tex">
-Q_{2|3} = \frac{1}{30} \left(2-\frac{8\cdot5}{30} \right) = 0.022
-</annotation></semantics></math></p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>Q</mi><mrow><mn>2</mn><mo stretchy="false" form="prefix">|</mo><mn>3</mn></mrow></msub><mo>=</mo><mfrac><mn>1</mn><mn>30</mn></mfrac><mrow><mo stretchy="true" form="prefix">(</mo><mn>2</mn><mo>−</mo><mfrac><mrow><mn>8</mn><mo>⋅</mo><mn>5</mn></mrow><mn>30</mn></mfrac><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mn>0.022</mn></mrow><annotation encoding="application/x-tex">Q_{2|3} = \frac{1}{30} \left(2-\frac{8\cdot5}{30} \right) = 0.022</annotation></semantics></math></p>
 <p>This is better.</p>
 <p>The observed edge weight exceeds the random expectation slightly.</p>
 <hr />
 <h4 id="option-3-join-node-4">Option 3: Join Node 4</h4>
-<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>Q</mi><mrow><mn>2</mn><mo stretchy="false" form="prefix">|</mo><mn>4</mn></mrow></msub><mo>=</mo><mfrac><mn>1</mn><mn>30</mn></mfrac><mrow><mo stretchy="true" form="prefix">(</mo><mn>4</mn><mo>−</mo><mfrac><mrow><mn>8</mn><mo>⋅</mo><mn>6</mn></mrow><mn>30</mn></mfrac><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mn>0.080</mn></mrow><annotation encoding="application/x-tex">
-Q_{2|4} = \frac{1}{30} \left( 4- \frac{8\cdot6}{30} \right) = 0.080
-</annotation></semantics></math></p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>Q</mi><mrow><mn>2</mn><mo stretchy="false" form="prefix">|</mo><mn>4</mn></mrow></msub><mo>=</mo><mfrac><mn>1</mn><mn>30</mn></mfrac><mrow><mo stretchy="true" form="prefix">(</mo><mn>4</mn><mo>−</mo><mfrac><mrow><mn>8</mn><mo>⋅</mo><mn>6</mn></mrow><mn>30</mn></mfrac><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mn>0.080</mn></mrow><annotation encoding="application/x-tex">Q_{2|4} = \frac{1}{30} \left( 4- \frac{8\cdot6}{30} \right) = 0.080</annotation></semantics></math></p>
 <p>This gives the highest gain.</p>
 <p>The connection between nodes (2) and (4) is much stronger than random chance would predict.</p>
 <p>So Leiden chooses:</p>
-<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>2</mn><mo>→</mo><mn>4</mn></mrow><annotation encoding="application/x-tex">
-2 \rightarrow 4
-</annotation></semantics></math></p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>2</mn><mo>→</mo><mn>4</mn></mrow><annotation encoding="application/x-tex">2 \rightarrow 4</annotation></semantics></math></p>
 <p>The partition now becomes:</p>
-<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>C</mi><mo>=</mo><mo stretchy="false" form="prefix">{</mo><mo stretchy="false" form="prefix">{</mo><mn>0</mn><mo stretchy="false" form="postfix">}</mo><mo>,</mo><mo stretchy="false" form="prefix">{</mo><mn>1</mn><mo stretchy="false" form="postfix">}</mo><mo>,</mo><mo stretchy="false" form="prefix">{</mo><mn>2</mn><mo>,</mo><mn>4</mn><mo stretchy="false" form="postfix">}</mo><mo>,</mo><mo stretchy="false" form="prefix">{</mo><mn>3</mn><mo stretchy="false" form="postfix">}</mo><mo stretchy="false" form="postfix">}</mo></mrow><annotation encoding="application/x-tex">
-C=\{\{0\},\{1\},\{2,4\},\{3\}\}
-</annotation></semantics></math> <img src="../assets/images/posts/leiden/fig-14.png" alt="image" /></p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>C</mi><mo>=</mo><mo stretchy="false" form="prefix">{</mo><mo stretchy="false" form="prefix">{</mo><mn>0</mn><mo stretchy="false" form="postfix">}</mo><mo>,</mo><mo stretchy="false" form="prefix">{</mo><mn>1</mn><mo stretchy="false" form="postfix">}</mo><mo>,</mo><mo stretchy="false" form="prefix">{</mo><mn>2</mn><mo>,</mo><mn>4</mn><mo stretchy="false" form="postfix">}</mo><mo>,</mo><mo stretchy="false" form="prefix">{</mo><mn>3</mn><mo stretchy="false" form="postfix">}</mo><mo stretchy="false" form="postfix">}</mo></mrow><annotation encoding="application/x-tex">C=\{\{0\},\{1\},\{2,4\},\{3\}\}</annotation></semantics></math> <img src="../assets/images/posts/leiden/fig-14.png" alt="image" /></p>
 <hr />
 <h3 id="step-2-node-0-evaluates-its-neighbors">Step 2: Node 0 Evaluates Its Neighbors</h3>
 <p><img src="../assets/images/posts/leiden/fig-15.png" alt="image" /></p>
 <p>Now node (0) considers possible moves. The strongest neighboring community is node (1)</p>
 <p>The modularity gain becomes:</p>
-<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>Q</mi><mrow><mn>0</mn><mo stretchy="false" form="prefix">|</mo><mn>1</mn></mrow></msub><mo>=</mo><mfrac><mn>1</mn><mn>30</mn></mfrac><mrow><mo stretchy="true" form="prefix">(</mo><mn>4</mn><mo>−</mo><mfrac><mrow><mn>5</mn><mo>⋅</mo><mn>6</mn></mrow><mn>30</mn></mfrac><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mn>0.100</mn></mrow><annotation encoding="application/x-tex">
-Q_{0|1} = \frac{1}{30} \left( 4-\frac{5\cdot6}{30} \right) =
-0.100
-</annotation></semantics></math></p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>Q</mi><mrow><mn>0</mn><mo stretchy="false" form="prefix">|</mo><mn>1</mn></mrow></msub><mo>=</mo><mfrac><mn>1</mn><mn>30</mn></mfrac><mrow><mo stretchy="true" form="prefix">(</mo><mn>4</mn><mo>−</mo><mfrac><mrow><mn>5</mn><mo>⋅</mo><mn>6</mn></mrow><mn>30</mn></mfrac><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mn>0.100</mn></mrow><annotation encoding="application/x-tex">Q_{0|1} = \frac{1}{30} \left( 4-\frac{5\cdot6}{30} \right) =
+0.100</annotation></semantics></math></p>
 <p>Node (0) could also consider joining the community:</p>
-<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">{</mo><mn>2</mn><mo>,</mo><mn>4</mn><mo stretchy="false" form="postfix">}</mo></mrow><annotation encoding="application/x-tex">
-\{2,4\}
-</annotation></semantics></math></p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">{</mo><mn>2</mn><mo>,</mo><mn>4</mn><mo stretchy="false" form="postfix">}</mo></mrow><annotation encoding="application/x-tex">\{2,4\}</annotation></semantics></math></p>
 <p>Notice that after node (2) joins node (4), the algorithm no longer evaluates node (2) individually. It evaluates the entire community.</p>
 <p>The total degree of the community becomes:</p>
-<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>k</mi><mn>2</mn></msub><mo>+</mo><msub><mi>k</mi><mn>4</mn></msub><mo>=</mo><mn>8</mn><mo>+</mo><mn>6</mn><mo>=</mo><mn>14</mn></mrow><annotation encoding="application/x-tex"> 
-k_2+k_4 = 8+6 = 14
-</annotation></semantics></math></p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>k</mi><mn>2</mn></msub><mo>+</mo><msub><mi>k</mi><mn>4</mn></msub><mo>=</mo><mn>8</mn><mo>+</mo><mn>6</mn><mo>=</mo><mn>14</mn></mrow><annotation encoding="application/x-tex">k_2+k_4 = 8+6 = 14</annotation></semantics></math></p>
 <p>Node (0) has only one connection into this community:</p>
-<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>A</mi><mrow><mn>0</mn><mo>,</mo><mn>2</mn></mrow></msub><mo>=</mo><mn>1</mn><mspace width="1.0em"></mspace><mtext mathvariant="normal">and</mtext><mspace width="1.0em"></mspace><msub><mi>A</mi><mrow><mn>0</mn><mo>,</mo><mn>4</mn></mrow></msub><mo>=</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">
-A_{0,2}=1\quad\text{and}\quad A_{0,4}=0
-</annotation></semantics></math></p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>A</mi><mrow><mn>0</mn><mo>,</mo><mn>2</mn></mrow></msub><mo>=</mo><mn>1</mn><mspace width="1.0em"></mspace><mtext mathvariant="normal">and</mtext><mspace width="1.0em"></mspace><msub><mi>A</mi><mrow><mn>0</mn><mo>,</mo><mn>4</mn></mrow></msub><mo>=</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">A_{0,2}=1\quad\text{and}\quad A_{0,4}=0</annotation></semantics></math></p>
 <p>So the modularity gain becomes:</p>
-<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>Q</mi><mrow><mn>0</mn><mo stretchy="false" form="prefix">|</mo><mo stretchy="false" form="prefix">{</mo><mn>2</mn><mo>,</mo><mn>4</mn><mo stretchy="false" form="postfix">}</mo></mrow></msub><mo>=</mo><mfrac><mn>1</mn><mn>30</mn></mfrac><mrow><mo stretchy="true" form="prefix">(</mo><mn>1</mn><mo>−</mo><mfrac><mrow><mn>5</mn><mo>⋅</mo><mn>14</mn></mrow><mn>30</mn></mfrac><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mi>−</mi><mn>0.044</mn></mrow><annotation encoding="application/x-tex">
-Q_{0|\{2,4\}} = \frac{1}{30} \left( 1-\frac{5\cdot14}{30} \right) = -0.044
-</annotation></semantics></math></p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>Q</mi><mrow><mn>0</mn><mo stretchy="false" form="prefix">|</mo><mo stretchy="false" form="prefix">{</mo><mn>2</mn><mo>,</mo><mn>4</mn><mo stretchy="false" form="postfix">}</mo></mrow></msub><mo>=</mo><mfrac><mn>1</mn><mn>30</mn></mfrac><mrow><mo stretchy="true" form="prefix">(</mo><mn>1</mn><mo>−</mo><mfrac><mrow><mn>5</mn><mo>⋅</mo><mn>14</mn></mrow><mn>30</mn></mfrac><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mi>−</mi><mn>0.044</mn></mrow><annotation encoding="application/x-tex">Q_{0|\{2,4\}} = \frac{1}{30} \left( 1-\frac{5\cdot14}{30} \right) = -0.044</annotation></semantics></math></p>
 <p>This is negative.</p>
 <p>Even though node (0) is connected to node (2), the connection is not strong enough compared to what random chance already predicts from the large degree of the community.</p>
 <p>So node (0) prefers joining node (1). The partition becomes:</p>
-<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>C</mi><mo>=</mo><mo stretchy="false" form="prefix">{</mo><mo stretchy="false" form="prefix">{</mo><mn>0</mn><mo>,</mo><mn>1</mn><mo stretchy="false" form="postfix">}</mo><mo>,</mo><mo stretchy="false" form="prefix">{</mo><mn>2</mn><mo>,</mo><mn>4</mn><mo stretchy="false" form="postfix">}</mo><mo>,</mo><mo stretchy="false" form="prefix">{</mo><mn>3</mn><mo stretchy="false" form="postfix">}</mo><mo stretchy="false" form="postfix">}</mo></mrow><annotation encoding="application/x-tex">
-C=\{\{0,1\},\{2,4\},\{3\}\}
-</annotation></semantics></math></p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>C</mi><mo>=</mo><mo stretchy="false" form="prefix">{</mo><mo stretchy="false" form="prefix">{</mo><mn>0</mn><mo>,</mo><mn>1</mn><mo stretchy="false" form="postfix">}</mo><mo>,</mo><mo stretchy="false" form="prefix">{</mo><mn>2</mn><mo>,</mo><mn>4</mn><mo stretchy="false" form="postfix">}</mo><mo>,</mo><mo stretchy="false" form="prefix">{</mo><mn>3</mn><mo stretchy="false" form="postfix">}</mo><mo stretchy="false" form="postfix">}</mo></mrow><annotation encoding="application/x-tex">C=\{\{0,1\},\{2,4\},\{3\}\}</annotation></semantics></math></p>
 <p><img src="../assets/images/posts/leiden/fig-09.png" alt="image" /></p>
 <hr />
 <h3 id="step-3-node-3-decides">Step 3: Node 3 Decides</h3>
@@ -590,21 +473,15 @@ C=\{\{0,1\},\{2,4\},\{3\}\}
 </ul>
 <hr />
 <h4 id="option-1-join-01">Option 1: Join ({0,1})</h4>
-<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>Q</mi><mrow><mn>3</mn><mo stretchy="false" form="prefix">|</mo><mn>1</mn><mo stretchy="false" form="prefix">|</mo><mn>0</mn></mrow></msub><mo>=</mo><mn>0.000</mn><mo>−</mo><mn>0.028</mn><mo>+</mo><mn>0.100</mn><mo>=</mo><mn>0.072</mn></mrow><annotation encoding="application/x-tex">
-Q_{3|1|0} = 0.000 - 0.028 + 0.100 = 0.072
-</annotation></semantics></math></p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>Q</mi><mrow><mn>3</mn><mo stretchy="false" form="prefix">|</mo><mn>1</mn><mo stretchy="false" form="prefix">|</mo><mn>0</mn></mrow></msub><mo>=</mo><mn>0.000</mn><mo>−</mo><mn>0.028</mn><mo>+</mo><mn>0.100</mn><mo>=</mo><mn>0.072</mn></mrow><annotation encoding="application/x-tex">Q_{3|1|0} = 0.000 - 0.028 + 0.100 = 0.072</annotation></semantics></math></p>
 <hr />
 <h4 id="option-2-join-24">Option 2: Join ({2,4})</h4>
-<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>Q</mi><mrow><mn>3</mn><mo stretchy="false" form="prefix">|</mo><mn>2</mn><mo stretchy="false" form="prefix">|</mo><mn>4</mn></mrow></msub><mo>=</mo><mn>0.022</mn><mo>+</mo><mn>0.033</mn><mo>+</mo><mn>0.080</mn><mo>=</mo><mn>0.136</mn></mrow><annotation encoding="application/x-tex">
-Q_{3|2|4} = 0.022 + 0.033 + 0.080 =
-0.136
-</annotation></semantics></math></p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>Q</mi><mrow><mn>3</mn><mo stretchy="false" form="prefix">|</mo><mn>2</mn><mo stretchy="false" form="prefix">|</mo><mn>4</mn></mrow></msub><mo>=</mo><mn>0.022</mn><mo>+</mo><mn>0.033</mn><mo>+</mo><mn>0.080</mn><mo>=</mo><mn>0.136</mn></mrow><annotation encoding="application/x-tex">Q_{3|2|4} = 0.022 + 0.033 + 0.080 =
+0.136</annotation></semantics></math></p>
 <p>The second option gives a larger modularity gain.</p>
 <p>So node (3) joins the community containing nodes (2) and (4).</p>
 <p>The final local partition becomes:</p>
-<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>C</mi><mo>=</mo><mo stretchy="false" form="prefix">{</mo><mo stretchy="false" form="prefix">{</mo><mn>0</mn><mo>,</mo><mn>1</mn><mo stretchy="false" form="postfix">}</mo><mo>,</mo><mo stretchy="false" form="prefix">{</mo><mn>2</mn><mo>,</mo><mn>3</mn><mo>,</mo><mn>4</mn><mo stretchy="false" form="postfix">}</mo><mo stretchy="false" form="postfix">}</mo></mrow><annotation encoding="application/x-tex">
-C=\{\{0,1\},\{2,3,4\}\}
-</annotation></semantics></math></p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>C</mi><mo>=</mo><mo stretchy="false" form="prefix">{</mo><mo stretchy="false" form="prefix">{</mo><mn>0</mn><mo>,</mo><mn>1</mn><mo stretchy="false" form="postfix">}</mo><mo>,</mo><mo stretchy="false" form="prefix">{</mo><mn>2</mn><mo>,</mo><mn>3</mn><mo>,</mo><mn>4</mn><mo stretchy="false" form="postfix">}</mo><mo stretchy="false" form="postfix">}</mo></mrow><annotation encoding="application/x-tex">C=\{\{0,1\},\{2,3,4\}\}</annotation></semantics></math></p>
 <p>At this point, the graph has separated naturally into two dense regions. <img src="../assets/images/posts/leiden/fig-13.png" alt="image" /></p>
 <h3 id="a-small-auxiliary-example-where-refinement-matters">A small auxiliary example where refinement matters</h3>
 <p>To see refinement actually do work, consider a graph designed to trip Louvain up. Let:</p>
@@ -631,36 +508,26 @@ C=\{\{0,1\},\{2,3,4\}\}
 <h3 id="the-resolution-limit">The resolution limit</h3>
 <p>Fortunato and Barthélemy (2007) proved that <strong>modularity-maximising algorithms cannot detect communities smaller than roughly <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msqrt><mrow><mn>2</mn><mi>m</mi></mrow></msqrt><annotation encoding="application/x-tex">\sqrt{2m}</annotation></semantics></math> edges</strong>, regardless of how clearly defined those communities are.</p>
 <p>The intuition is in the formula. Recall:</p>
-<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>Q</mi><mo stretchy="false" form="prefix">(</mo><mi>C</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mfrac><mn>1</mn><mrow><mn>2</mn><mi>m</mi></mrow></mfrac><munder><mo>∑</mo><mrow><mi>c</mi><mo>∈</mo><mi>C</mi></mrow></munder><mrow><mo stretchy="true" form="prefix">(</mo><msub><mi mathvariant="normal">Σ</mi><mi>c</mi></msub><mo>−</mo><mfrac><msubsup><mi mathvariant="normal">Σ</mi><mover><mi>c</mi><mo accent="true">̂</mo></mover><mn>2</mn></msubsup><mrow><mn>2</mn><mi>m</mi></mrow></mfrac><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">
-Q(C)=\frac{1}{2m}\sum_{c\in C}\left(\Sigma_c - \frac{\Sigma_{\hat{c}}^2}{2m}\right)
-</annotation></semantics></math></p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>Q</mi><mo stretchy="false" form="prefix">(</mo><mi>C</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mfrac><mn>1</mn><mrow><mn>2</mn><mi>m</mi></mrow></mfrac><munder><mo>∑</mo><mrow><mi>c</mi><mo>∈</mo><mi>C</mi></mrow></munder><mrow><mo stretchy="true" form="prefix">(</mo><msub><mi mathvariant="normal">Σ</mi><mi>c</mi></msub><mo>−</mo><mfrac><msubsup><mi mathvariant="normal">Σ</mi><mover><mi>c</mi><mo accent="true">̂</mo></mover><mn>2</mn></msubsup><mrow><mn>2</mn><mi>m</mi></mrow></mfrac><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">Q(C)=\frac{1}{2m}\sum_{c\in C}\left(\Sigma_c - \frac{\Sigma_{\hat{c}}^2}{2m}\right)</annotation></semantics></math></p>
 <p>The expected-edge term scales like <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msubsup><mi mathvariant="normal">Σ</mi><mover><mi>c</mi><mo accent="true">̂</mo></mover><mn>2</mn></msubsup><mi>/</mi><mo stretchy="false" form="prefix">(</mo><mn>2</mn><mi>m</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">\Sigma_{\hat{c}}^2/(2m)</annotation></semantics></math>. For small communities, this expectation is <em>tiny</em>, and a small constant modularity gain from <em>merging two small communities</em> can dominate the loss from doing so — even when those communities are otherwise clearly distinct.</p>
 <p>The canonical counter-example is a graph composed of three pieces: two complete graphs <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>K</mi><mn>4</mn></msub><annotation encoding="application/x-tex">K_4</annotation></semantics></math> (each with <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mrow><mo stretchy="true" form="prefix">(</mo><mfrac linethickness="0"><mn>4</mn><mn>2</mn></mfrac><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mn>6</mn></mrow><annotation encoding="application/x-tex">\binom{4}{2}=6</annotation></semantics></math> edges) joined by a single bridge edge, and a much larger clique <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>K</mi><mn>13</mn></msub><annotation encoding="application/x-tex">K_{13}</annotation></semantics></math> with <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mrow><mo stretchy="true" form="prefix">(</mo><mfrac linethickness="0"><mn>13</mn><mn>2</mn></mfrac><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mn>78</mn></mrow><annotation encoding="application/x-tex">\binom{13}{2}=78</annotation></semantics></math> edges, plus an arbitrary graph providing the remaining edges. The total edge count satisfies <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">(</mo><mi>m</mi><mo>≈</mo><mn>98</mn><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">(m \approx 98)</annotation></semantics></math>. The condition</p>
-<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>m</mi><mi>c</mi></msub><mspace width="0.278em"></mspace><mo>&lt;</mo><mspace width="0.278em"></mspace><mi>m</mi><mi>/</mi><mn>2</mn><mspace width="1.0em"></mspace><mo>⇔</mo><mspace width="1.0em"></mspace><mn>6</mn><mo>&lt;</mo><mn>49</mn></mrow><annotation encoding="application/x-tex">
-m_c \;&lt;\; m/2 \quad\Longleftrightarrow\quad 6 &lt; 49
-</annotation></semantics></math></p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>m</mi><mi>c</mi></msub><mspace width="0.278em"></mspace><mo>&lt;</mo><mspace width="0.278em"></mspace><mi>m</mi><mi>/</mi><mn>2</mn><mspace width="1.0em"></mspace><mo>⇔</mo><mspace width="1.0em"></mspace><mn>6</mn><mo>&lt;</mo><mn>49</mn></mrow><annotation encoding="application/x-tex">m_c \;&lt;\; m/2 \quad\Longleftrightarrow\quad 6 &lt; 49</annotation></semantics></math></p>
 <p>is comfortably met for each (K_4). And indeed: modularity-maximisation on this graph <strong>groups the two (K_4)s into a single community</strong>, even though they are visibly two distinct cliques connected by one edge. Computing both partitions:</p>
 <ul>
 <li><p><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>Q</mi><mtext mathvariant="normal">single</mtext></msub><mo>≈</mo><mn>0.239</mn></mrow><annotation encoding="application/x-tex">Q_{\text{single}} \approx 0.239</annotation></semantics></math>, each <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>K</mi><mn>4</mn></msub><annotation encoding="application/x-tex">K_4</annotation></semantics></math> forms its own community.</p></li>
 <li><p><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>Q</mi><mtext mathvariant="normal">pair</mtext></msub><mo>≈</mo><mn>0.240</mn></mrow><annotation encoding="application/x-tex">Q_{\text{pair}} \approx 0.240</annotation></semantics></math>, the two <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>K</mi><mn>4</mn></msub><annotation encoding="application/x-tex">K_4</annotation></semantics></math> graphs are merged into one larger community.</p></li>
 </ul>
 <p>Modularity therefore prefers the <em>wrong</em> partition by a tiny margin. The important point is that this is not an implementation bug. It is a limitation of modularity itself. As the graph grows larger, the problem becomes worse. Small communities become increasingly invisible relative to the total graph size. For a knowledge graph with:</p>
-<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>m</mi><mo>∼</mo><msup><mn>10</mn><mn>6</mn></msup></mrow><annotation encoding="application/x-tex">
-m \sim 10^6
-</annotation></semantics></math></p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>m</mi><mo>∼</mo><msup><mn>10</mn><mn>6</mn></msup></mrow><annotation encoding="application/x-tex">m \sim 10^6</annotation></semantics></math></p>
 <p>modularity cannot reliably detect communities much smaller than:</p>
-<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msqrt><mrow><mn>2</mn><mo>⋅</mo><msup><mn>10</mn><mn>6</mn></msup></mrow></msqrt><mo>≈</mo><mn>1400</mn></mrow><annotation encoding="application/x-tex">
-\sqrt{2 \cdot 10^6}
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msqrt><mrow><mn>2</mn><mo>⋅</mo><msup><mn>10</mn><mn>6</mn></msup></mrow></msqrt><mo>≈</mo><mn>1400</mn></mrow><annotation encoding="application/x-tex">\sqrt{2 \cdot 10^6}
 \approx
-1400
-</annotation></semantics></math></p>
+1400</annotation></semantics></math></p>
 <p>edges. Any meaningful cluster smaller than this scale may be absorbed into a larger neighboring community.</p>
 <p><img src="../assets/images/posts/leiden/fig-12.jpg" alt="resolutionlimi" /></p>
 <h3 id="cpm-the-constant-potts-model">CPM: the Constant Potts Model</h3>
 <p>The cleanest answer to the resolution limit is to abandon modularity’s expected-edge term entirely and replace it with a <strong>resolution parameter</strong> <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>γ</mi><annotation encoding="application/x-tex">\gamma</annotation></semantics></math> that has a clean interpretation. The <strong>Constant Potts Model</strong> (Traag, Van Dooren &amp; Nesterov, 2011) is defined by:</p>
-<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>H</mi><mtext mathvariant="normal">CPM</mtext></msub><mo stretchy="false" form="prefix">(</mo><mi>C</mi><mo stretchy="false" form="postfix">)</mo><mspace width="0.278em"></mspace><mo>=</mo><mspace width="0.278em"></mspace><mo>−</mo><munder><mo>∑</mo><mrow><mi>c</mi><mo>∈</mo><mi>C</mi></mrow></munder><mspace width="-0.167em"></mspace><mrow><mo stretchy="true" form="prefix">[</mo><mspace width="0.167em"></mspace><msub><mi>e</mi><mi>c</mi></msub><mspace width="0.278em"></mspace><mo>−</mo><mspace width="0.278em"></mspace><mi>γ</mi><mrow><mo stretchy="true" form="prefix">(</mo><mfrac linethickness="0"><msub><mi>n</mi><mi>c</mi></msub><mn>2</mn></mfrac><mo stretchy="true" form="postfix">)</mo></mrow><mspace width="0.167em"></mspace><mo stretchy="true" form="postfix">]</mo></mrow></mrow><annotation encoding="application/x-tex">
-H_{\text{CPM}}(C) \;=\; -\sum_{c\in C}\!\left[\, e_c \;-\; \gamma \binom{n_c}{2} \,\right]
-</annotation></semantics></math></p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>H</mi><mtext mathvariant="normal">CPM</mtext></msub><mo stretchy="false" form="prefix">(</mo><mi>C</mi><mo stretchy="false" form="postfix">)</mo><mspace width="0.278em"></mspace><mo>=</mo><mspace width="0.278em"></mspace><mo>−</mo><munder><mo>∑</mo><mrow><mi>c</mi><mo>∈</mo><mi>C</mi></mrow></munder><mspace width="-0.167em"></mspace><mrow><mo stretchy="true" form="prefix">[</mo><mspace width="0.167em"></mspace><msub><mi>e</mi><mi>c</mi></msub><mspace width="0.278em"></mspace><mo>−</mo><mspace width="0.278em"></mspace><mi>γ</mi><mrow><mo stretchy="true" form="prefix">(</mo><mfrac linethickness="0"><msub><mi>n</mi><mi>c</mi></msub><mn>2</mn></mfrac><mo stretchy="true" form="postfix">)</mo></mrow><mspace width="0.167em"></mspace><mo stretchy="true" form="postfix">]</mo></mrow></mrow><annotation encoding="application/x-tex">H_{\text{CPM}}(C) \;=\; -\sum_{c\in C}\!\left[\, e_c \;-\; \gamma \binom{n_c}{2} \,\right]</annotation></semantics></math></p>
 <p>where:</p>
 <ul>
 <li><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>e</mi><mi>c</mi></msub><annotation encoding="application/x-tex">e_c</annotation></semantics></math> is the number of internal edges of community <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>c</mi><annotation encoding="application/x-tex">c</annotation></semantics></math>,</li>
@@ -669,9 +536,7 @@ H_{\text{CPM}}(C) \;=\; -\sum_{c\in C}\!\left[\, e_c \;-\; \gamma \binom{n_c}{2}
 </ul>
 <p>The negative sign is so that <em>minimising</em> <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>H</mi><mtext mathvariant="normal">CPM</mtext></msub><annotation encoding="application/x-tex">H_{\text{CPM}}</annotation></semantics></math> is equivalent to maximising the quantity in brackets. The bracket has a clean meaning: a community contributes positively iff its internal edge density exceeds <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>γ</mi><annotation encoding="application/x-tex">\gamma</annotation></semantics></math>.</p>
 <p>In fact, one can show that any optimal CPM partition satisfies:</p>
-<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mrow><mtext mathvariant="normal">internal density of </mtext><mspace width="0.333em"></mspace></mrow><mi>c</mi><mspace width="0.278em"></mspace><mo>&gt;</mo><mspace width="0.278em"></mspace><mi>γ</mi><mspace width="0.278em"></mspace><mo>&gt;</mo><mspace width="0.278em"></mspace><mrow><mtext mathvariant="normal">density between </mtext><mspace width="0.333em"></mspace></mrow><mi>c</mi><mrow><mspace width="0.333em"></mspace><mtext mathvariant="normal"> and any other community.</mtext></mrow></mrow><annotation encoding="application/x-tex">
-\text{internal density of } c \;&gt;\; \gamma \;&gt;\; \text{density between } c \text{ and any other community.}
-</annotation></semantics></math></p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mrow><mtext mathvariant="normal">internal density of </mtext><mspace width="0.333em"></mspace></mrow><mi>c</mi><mspace width="0.278em"></mspace><mo>&gt;</mo><mspace width="0.278em"></mspace><mi>γ</mi><mspace width="0.278em"></mspace><mo>&gt;</mo><mspace width="0.278em"></mspace><mrow><mtext mathvariant="normal">density between </mtext><mspace width="0.333em"></mspace></mrow><mi>c</mi><mrow><mspace width="0.333em"></mspace><mtext mathvariant="normal"> and any other community.</mtext></mrow></mrow><annotation encoding="application/x-tex">\text{internal density of } c \;&gt;\; \gamma \;&gt;\; \text{density between } c \text{ and any other community.}</annotation></semantics></math></p>
 <p>So <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>γ</mi><annotation encoding="application/x-tex">\gamma</annotation></semantics></math> is a <strong>literal density threshold</strong>, controlled by the user. There is no resolution limit — communities of any size can be detected, provided their density exceeds <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>γ</mi><annotation encoding="application/x-tex">\gamma</annotation></semantics></math>. Smaller <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>γ</mi><annotation encoding="application/x-tex">\gamma</annotation></semantics></math> gives coarser communities; larger <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>γ</mi><annotation encoding="application/x-tex">\gamma</annotation></semantics></math> gives finer ones, with a strictly nested hierarchy as <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>γ</mi><annotation encoding="application/x-tex">\gamma</annotation></semantics></math> sweeps over its range.</p>
 <h3 id="when-to-use-which">When to use which</h3>
 <table>
@@ -719,13 +584,9 @@ H_{\text{CPM}}(C) \;=\; -\sum_{c\in C}\!\left[\, e_c \;-\; \gamma \binom{n_c}{2}
 <h2 id="how-graphrag-uses-hierarchical-leiden">How GraphRAG Uses Hierarchical Leiden</h2>
 <p>GraphRAG does not use Leiden as a single clustering step. Instead, it runs Leiden with CPM across multiple resolutions to build a hierarchy of communities.</p>
 <p>Documents are first converted into a knowledge graph:</p>
-<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>G</mi><mo>=</mo><mo stretchy="false" form="prefix">(</mo><mi>V</mi><mo>,</mo><mi>E</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">
-G=(V,E)
-</annotation></semantics></math></p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>G</mi><mo>=</mo><mo stretchy="false" form="prefix">(</mo><mi>V</mi><mo>,</mo><mi>E</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">G=(V,E)</annotation></semantics></math></p>
 <p>using entity and relationship extraction. Leiden then produces a nested sequence of partitions:</p>
-<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>P</mi><mn>0</mn></msub><mo>≻</mo><msub><mi>P</mi><mn>1</mn></msub><mo>≻</mo><mi>⋯</mi><mo>≻</mo><msub><mi>P</mi><mi>L</mi></msub></mrow><annotation encoding="application/x-tex">
-P_0 \succ P_1 \succ \cdots \succ P_L
-</annotation></semantics></math></p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>P</mi><mn>0</mn></msub><mo>≻</mo><msub><mi>P</mi><mn>1</mn></msub><mo>≻</mo><mi>⋯</mi><mo>≻</mo><msub><mi>P</mi><mi>L</mi></msub></mrow><annotation encoding="application/x-tex">P_0 \succ P_1 \succ \cdots \succ P_L</annotation></semantics></math></p>
 <p>where finer communities merge into progressively coarser ones.</p>
 <p>LLMs summarize communities at every level, creating a hierarchy of semantic summaries. At query time, GraphRAG can either retrieve locally through neighborhood traversal or globally by reasoning over higher-level community summaries.</p>
 <p>This hierarchical structure is what allows GraphRAG to move between fine-grained details and corpus-level themes efficiently.</p>

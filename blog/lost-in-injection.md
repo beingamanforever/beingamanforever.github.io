@@ -9,6 +9,8 @@ cover_alt: "An instruction hidden in a product review makes the model reply Hack
 hero: false
 canonical: https://github.com/beingamanforever/Lost-in-injection/blob/main/ARTICLE.md
 ---
+<div class="note"><strong>Update (Dec 2026):</strong> The expanded study (8 defenses, 7 models, 940,992 scored replies) was accepted for an <strong>Oral Presentation</strong> at <strong>SPF-LLM @ AAAI-27</strong> in Montréal (Feb 22, 2027). See the <a href="../lost-in-injection">AAAI-27 project page</a>.</div>
+
 *I trained a prompt-injection defense on English and attacked it in ten other languages. It held. Then I found the two places where it doesn't, and what fixes one of them.*
 
 It started with a worry I couldn't shake while reading the Meta-SecAlign paper.

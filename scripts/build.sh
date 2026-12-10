@@ -109,6 +109,7 @@ BLOG_SLUGS="$(python3 scripts/render_blog.py \
 
 render_page index_template.html index.html "./" index
 render_page research_template.html research.html "./" research
+render_page lost-in-injection_template.html lost-in-injection.html "./" research
 render_page athletics_template.html athletics.html "./" athletics
 render_page blog_template.html writing.html "./" blog
 for slug in $BLOG_SLUGS; do
@@ -141,6 +142,7 @@ cat > "$OUTPUT_DIR/sitemap.xml" <<EOF
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url><loc>$SITE_URL/</loc></url>
   <url><loc>$SITE_URL/research</loc></url>
+  <url><loc>$SITE_URL/lost-in-injection</loc></url>
   <url><loc>$SITE_URL/writing</loc></url>
   <url><loc>$SITE_URL/athletics</loc></url>
 $(for slug in $BLOG_SLUGS; do printf '  <url><loc>%s/blog/%s</loc></url>\n' "$SITE_URL" "$slug"; done)
@@ -156,7 +158,7 @@ HTML
 
 touch "$OUTPUT_DIR/.nojekyll"
 
-for page in index.html research.html athletics.html writing.html blog.html 404.html sitemap.xml; do
+for page in index.html research.html lost-in-injection.html athletics.html writing.html blog.html 404.html sitemap.xml; do
     cp "$OUTPUT_DIR/$page" "$ROOT_DIR/$page"
 done
 # Pages also serves the repo root, so keep post pages there too.

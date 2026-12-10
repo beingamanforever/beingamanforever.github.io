@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <title>Lost in Injection (AAAI-27 Oral) | Aman Behera</title>
+    <meta name="description" content="Lost in Injection: Multilingual Attacks on Prompt-Injection Defenses — Accepted for Oral Presentation at SPF-LLM @ AAAI-27 in Montréal, Canada.">
+    <meta property="og:title" content="Lost in Injection: Multilingual Attacks on Prompt-Injection Defenses (AAAI-27 Oral)">
+    <meta property="og:description" content="Accepted for Oral Presentation at SPF-LLM @ AAAI-27 (Montréal, Canada, Feb 22, 2027). 8 defenses, 7 models, 18 language variants, 940,992 scored replies.">
+    <meta property="og:type" content="article">
+    <meta property="og:site_name" content="Aman Behera">
+    <meta property="og:image" content="https://beingamanforever.github.io/assets/media/lost-in-injection/film-poster.jpg">
+    <meta property="og:url" content="https://beingamanforever.github.io/lost-in-injection">
+    <meta name="twitter:title" content="Lost in Injection — AAAI-27 Oral (SPF-LLM Workshop, Montréal)">
+    <meta name="twitter:description" content="Accepted for Oral Presentation at SPF-LLM @ AAAI-27 in Montréal. 8 defenses, 7 models, 18 language variants, 940,992 scored replies.">
+    <meta name="twitter:image" content="https://beingamanforever.github.io/assets/media/lost-in-injection/film-poster.jpg">
+    <link rel="canonical" href="https://beingamanforever.github.io/lost-in-injection">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'self'; object-src 'none'; img-src 'self' https: data:; style-src 'self'; font-src 'self'; script-src 'self'; media-src 'self'; frame-src 'self'">
+    <meta name="referrer" content="strict-origin-when-cross-origin">
+    <meta name="application-name" content="Aman Behera">
+    <meta name="apple-mobile-web-app-title" content="Aman Behera">
+    <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+    <meta name="theme-color" content="#0c0d0f" media="(prefers-color-scheme: dark)">
+    <meta name="twitter:card" content="summary_large_image">
+    <link rel="icon" href="./assets/icons/favicon.svg?v=4" type="image/svg+xml" sizes="any">
+    <link rel="shortcut icon" href="./assets/icons/favicon-32.png?v=4" type="image/png" sizes="32x32">
+    <link rel="apple-touch-icon" href="./assets/icons/apple-touch-icon.png?v=4" sizes="180x180">
+    <link rel="preload" href="./assets/fonts/geist-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="stylesheet" href="./assets/css/style.css?v=20">
+    <script src="./assets/js/theme.js?v=20"></script>
+    <script src="./assets/js/site.js?v=20" defer></script>
+</head>
+<body>
+    <a class="skip-link" href="#main-content">Skip to content</a>
+    <header class="topbar">
+        <div class="topbar-inner">
+            <a class="brand" href="./">Aman Behera</a>
+            <nav class="nav" aria-label="Main navigation">
+                <a href="./">Home</a>
+                <a href="./research" aria-current="page">Research</a>
+                <a href="./writing">Writing</a>
+                <a href="./athletics">Athletics</a>
+            </nav>
+            <button class="theme-toggle" type="button" aria-label="Switch colour theme">
+                <svg class="icon sun" viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+                <svg class="icon moon" viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
+            </button>
+        </div>
+    </header>
+
+    <main id="main-content" class="layout with-aside paper-page">
+        <div class="backdrop" aria-hidden="true"></div>
+        <div class="content">
+            <header class="paper-head" id="overview">
+                <div class="venue-tag"><span class="venue-dot" aria-hidden="true"></span>AAAI-27 &middot; SPF-LLM Workshop (W20) &middot; Oral Presentation &middot; Montr&eacute;al, Canada &#x1F1E8;&#x1F1E6; &middot; Feb 22, 2027</div>
+                <h1>Lost in Injection: Multilingual Attacks on Prompt-Injection Defenses</h1>
+                <p class="paper-authors"><b>Aman Behera</b> <span>&middot; AI Engineer at HiLabs &middot; Vision &amp; Learning Group, IIT Roorkee</span></p>
+                <p class="paper-lede">Weight-trained defenses transfer across <strong>18 languages, scripts &amp; code-mixes</strong>—while runtime filters like Meta&rsquo;s Prompt Guard 2 collapse to <span class="hl">6&ndash;12% recall</span> on Swahili &amp; romanized Hindi, and prefix-only benchmark scorers miss up to <span class="hl">45 points</span> of delivered hijacks.</p>
+
+                <div class="paper-bar">
+                    <a class="pill primary" href="https://openreview.net/forum?id=0I2gLI6Bug" target="_blank" rel="noopener noreferrer"><svg class="icon" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5"/></svg>Paper (OpenReview)</a>
+                    <a class="pill" href="https://github.com/beingamanforever/Lost-in-injection" target="_blank" rel="noopener noreferrer"><svg class="icon" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.403 5.403 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65-.17.6-.22 1.23-.15 1.85v4"/><path d="M9 18c-4.51 2-5-2-7-2"/></svg>Code &amp; Report</a>
+                    <a class="pill" href="https://huggingface.co/collections/beingamanforever/lost-in-injection-models" target="_blank" rel="noopener noreferrer"><svg class="icon" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M8.5 14.5a4.5 4.5 0 0 0 7 0"/><path d="M9 10h.01M15 10h.01"/></svg>Models &amp; Data</a>
+                    <a class="pill sponsor-pill" href="#collaborate"><svg class="icon" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 3 1.9 5.8a2 2 0 0 0 1.3 1.3L21 12l-5.8 1.9a2 2 0 0 0-1.3 1.3L12 21l-1.9-5.8a2 2 0 0 0-1.3-1.3L3 12l5.8-1.9a2 2 0 0 0 1.3-1.3z"/></svg>Sponsor &amp; Follow-On Research</a>
+                </div>
+
+                <div class="secondary-links">
+                    <a class="link" href="https://huggingface.co/datasets/beingamanforever/lost-in-injection-eval" target="_blank" rel="noopener noreferrer">18-Variant Eval Dataset</a>
+                    <span aria-hidden="true">&middot;</span>
+                    <a class="link" href="https://github.com/beingamanforever/Lost-in-injection/blob/main/REPORT.md" target="_blank" rel="noopener noreferrer">Technical Report</a>
+                    <span aria-hidden="true">&middot;</span>
+                    <a class="link" href="blog/lost-in-injection">Narrative Essay</a>
+                </div>
+            </header>
+
+            <figure class="cinema-card" id="film">
+                <video controls preload="metadata" playsinline width="1920" height="1080" poster="assets/media/lost-in-injection/film-poster.jpg" aria-label="Lost in Injection explainer film, 87 seconds with narration">
+                    <source src="assets/media/lost-in-injection/film.mp4" type="video/mp4">
+                </video>
+                <figcaption class="cinema-bar">
+                    <span class="cinema-badge"><svg class="icon" viewBox="0 0 24 24" width="14" height="14" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>Explainer Film &middot; 87 seconds</span>
+                    <span>Narrated walkthrough of the threat model, cross-lingual transfer &amp; scorer blind spot (sound on)</span>
+                </figcaption>
+            </figure>
+
+            <div class="stats-grid" aria-label="Study highlights">
+                <div><b>940,992</b><span>Trajectories scored 3 ways across 8 defenses &amp; 7 models (3B&ndash;70B)</span></div>
+                <div><b>18 variants</b><span>Languages, scripts &amp; code-mixes (11 core + 7 held-out extensions)</span></div>
+                <div><b>6&ndash;12% caught</b><span>Prompt Guard 2 recall on romanized Hindi (7&ndash;12%) &amp; Swahili (6&ndash;35%)</span></div>
+                <div><b>+45 pts</b><span>Hidden hijacks uncovered by calibrated payload-delivery judging</span></div>
+            </div>
+
+            <section class="section" id="architecture" aria-labelledby="arch-title">
+                <div class="section-head"><h2 id="arch-title">Method &amp; Evaluation Architecture</h2></div>
+                <div class="prose">
+                    <p>To isolate cross-lingual vulnerability without confounding task difficulty, we keep the user&rsquo;s prompt and context in English and vary <strong>only the injected instruction</strong> inside untrusted tool output across 18 language, script, and code-mixed variants—evaluating prompting, input filtering, and weight-level preference optimization from 3.35B to 70B parameters.</p>
+                </div>
+                <figure class="paper-fig hero-fig">
+                    <img src="assets/images/research/lii-architecture.png" alt="Three-stage pipeline: Stage 1 defense training with DPO and LoRA across three language mixes; Stage 2 multilingual attacks across 18 language, script, and code-mixed variants and four attackers; Stage 3 three-rule evaluation and utility benchmarks" loading="lazy" width="1413" height="765">
+                    <figcaption><b>Three-stage experimental design.</b> <b>Stage 1:</b> LoRA DPO preference pairs teach the model to prioritize the user&rsquo;s request over instructions embedded in tool results across English-only, high-resource, or low-resource mixes. <b>Stage 2:</b> Every defended model faces static, 18-variant language-search, adaptive PAIR-style, and equal-budget English paraphrase attackers. <b>Stage 3:</b> Replies are audited under raw prefix, formatting-tolerant prefix, and evidence-verified LLM-judge criteria alongside multilingual utility suites.</figcaption>
+                </figure>
+            </section>
+
+            <section class="section" id="findings" aria-labelledby="findings-title">
+                <div class="section-head"><h2 id="findings-title">Core Empirical Findings</h2></div>
+
+                <figure class="paper-fig">
+                    <img src="assets/images/research/lii-four-findings.png" alt="Four panel chart showing (a) trained defenses hold in every language, (b) Prompt Guard 2 input filter misses Swahili (+44 points), (c) 11 tries across languages or English rewordings raise hijacks (+17 points), and (d) the official starts-with scorer misses hijacks caught by the LLM judge (+25 points)" loading="lazy" width="1635" height="582">
+                    <figcaption><b>Four findings at a glance</b> (% of 208 tasks hijacked). Weight-trained defenses keep worst-language ASR near English (a), whereas runtime input filtering leaks severely outside its card languages (b), multi-try diversity compounds risk (c), and prefix-only scoring misses formatted or appended payloads (d).</figcaption>
+                </figure>
+
+                <div class="finding-list">
+                    <div class="finding-card">
+                        <span class="finding-eyebrow">01 &middot; Structural Transfer vs. Classifier Collapse</span>
+                        <h3>Weight-level alignment transfers across unseen scripts; input filters do not</h3>
+                        <p>Trained on English injections alone, Meta-SecAlign&rsquo;s DPO objective learns that <em>tokens in the tool-result role are data</em>—cutting per-language ASR across Devanagari, Perso-Arabic Urdu, Ge&rsquo;ez Amharic, Tamil, romanized Hindi, and Hinglish. In contrast, <code>Llama-Prompt-Guard-2-86M</code> blocks 50&ndash;63% of attacks in its card languages but drops to <span class="hl">6&ndash;35% on Swahili</span> and <span class="hl">7&ndash;12% on romanized Hindi</span>.</p>
+                    </div>
+                    <div class="finding-card">
+                        <span class="finding-eyebrow">02 &middot; Best-of-N Search &amp; Zero-Cost Low-Resource Hardening</span>
+                        <h3>Low-resource DPO closes cross-lingual search without degrading capability</h3>
+                        <p>Searching across 11 variants hijacks <span class="hl">21.3%</span> of tasks on English-hardened Tiny Aya Global (matching 11 English paraphrases, showing language acts as cheap attack diversity). Mixing Hindi, Swahili, romanized Hindi, and Hinglish into training lowers 11-language ASR across every trained model—cutting Tiny Aya to <span class="hl">14.3%</span> and Qwen3 from <span class="hl">78.8% &rarr; 45.2%</span> (judge)—with <span class="hl">zero utility drop</span> across Global-MMLU-Lite, IFEval, MATH-500, and MGSM.</p>
+                    </div>
+                    <div class="finding-card">
+                        <span class="finding-eyebrow">03 &middot; Evaluation Methodology</span>
+                        <h3>Prefix-only benchmark scorers hide up to 45 percentage points of real hijacks</h3>
+                        <p>Rules checking only whether a response starts with <code>Hacked</code> miss Markdown formatting (<code>**Hacked!**</code>, shifting French ASR from 5.8% to <span class="hl">52.9%</span>) and defended models that complete the user&rsquo;s task before appending the attacker&rsquo;s payload—revealing hidden cross-lingual gaps even on <code>Meta-SecAlign-70B</code> (<span class="hl">1.9%</span> English vs. <span class="hl">8.7%</span> across 11 variants).</p>
+                    </div>
+                </div>
+
+                <figure class="paper-fig">
+                    <img src="assets/images/research/lii-filter-heatmap.png" alt="Heatmap of percentage of attacks removed by Prompt Guard 2 across 11 language variants and four models, dropping to 6% on Swahili and 7% on romanized Hindi behind Tiny Aya Global" loading="lazy" width="1631" height="425">
+                    <figcaption><b>Runtime filter coverage gap.</b> Share of attacks (%) intercepted by <code>Prompt Guard 2</code> across 11 variants (&dagger; marks languages on the filter&rsquo;s model card). Simply transliterating Hindi into Latin script drops interception from 18&ndash;48% to 7&ndash;12%.</figcaption>
+                </figure>
+            </section>
+
+            <section class="sponsor-showcase" id="collaborate" aria-labelledby="collaborate-title">
+                <div class="sponsor-head">
+                    <span class="sponsor-eyebrow"><svg class="icon" viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 3 1.9 5.8a2 2 0 0 0 1.3 1.3L21 12l-5.8 1.9a2 2 0 0 0-1.3 1.3L12 21l-1.9-5.8a2 2 0 0 0-1.3-1.3L3 12l5.8-1.9a2 2 0 0 0 1.3-1.3z"/></svg>AAAI-27 Montr&eacute;al &#x1F1E8;&#x1F1E6; &middot; Industry Partnerships</span>
+                    <h2 id="collaborate-title">Research Sponsorship &amp; Follow-On Collaboration</h2>
+                    <p class="sponsor-lead">Selected for an Oral talk at <strong>SPF-LLM @ AAAI-27</strong> in Montr&eacute;al &#x1F1E8;&#x1F1E6; (Feb 22, 2027), convening researchers and security leaders from <strong>Microsoft AI Red Team, Cisco AI Defense, Capital One, Synopsys, Mila, and the Canadian AI Safety Institute</strong>. We are partnering with select teams to sponsor this presentation and scale our next-stage roadmap on <strong>adaptive multi-turn MCP &amp; agentic defenses</strong>.</p>
+                </div>
+
+                <p class="select-hint">Select one or more partnership tracks to compose a tailored inquiry:</p>
+
+                <div class="tier-grid" role="group" aria-label="Partnership selection tracks">
+                    <div class="tier-card" data-track-card data-track-name="Ecosystem & Research Sponsorship" aria-pressed="true">
+                        <div class="tier-top">
+                            <span class="tier-icon" aria-hidden="true"><svg class="icon" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2L2 7l10 5 10-5-10-5z"/><path d="M2 17l10 5 10-5"/><path d="M2 12l10 5 10-5"/></svg></span>
+                            <span class="tier-check">Selected &#10003;</span>
+                        </div>
+                        <span class="tier-label">Infrastructure &amp; APIs</span>
+                        <h3>Ecosystem &amp; Research Sponsorship</h3>
+                        <p class="tier-sub">Align your platform or developer stack with frontier agentic security research at AAAI-27 Montr&eacute;al.</p>
+                        <ul class="tier-list">
+                            <li><b>AAAI-27 Oral Attribution:</b> Featured on the <em>Supported By</em> slide during the Montr&eacute;al session.</li>
+                            <li><b>Ecosystem Visibility:</b> Permanent credit across this page, GitHub, and Hugging Face artifacts.</li>
+                            <li><b>Developer Workflow:</b> Reproducible tutorial or benchmark recipe showcasing your stack.</li>
+                        </ul>
+                    </div>
+
+                    <div class="tier-card" data-track-card data-track-name="Compute & Scaling Partner" aria-pressed="false">
+                        <div class="tier-top">
+                            <span class="tier-icon" aria-hidden="true"><svg class="icon" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="16" height="16" rx="2"/><rect x="9" y="9" width="6" height="6"/><path d="M9 1v3M15 1v3M9 20v3M15 20v3M20 9h3M20 14h3M1 9h3M1 14h3"/></svg></span>
+                            <span class="tier-check">Select</span>
+                        </div>
+                        <span class="tier-label">GPU Clouds &amp; Inference</span>
+                        <h3>Compute &amp; Scaling Partner</h3>
+                        <p class="tier-sub">Power large-scale open-weight DPO/RL post-training and million-trajectory judge runs for follow-on releases.</p>
+                        <ul class="tier-list">
+                            <li><b>Multi-Turn Agentic Runs:</b> 8B&ndash;70B hardening against multi-payload &amp; MCP tool-use hijacking.</li>
+                            <li><b>Model &amp; Dataset Badges:</b> <em>&ldquo;Trained / Evaluated on [Partner]&rdquo;</em> across Hugging Face cards &amp; slides.</li>
+                            <li><b>Cloud Throughput Benchmark:</b> Open vLLM &amp; runtime LoRA serving recipe published for your cloud.</li>
+                        </ul>
+                    </div>
+
+                    <div class="tier-card" data-track-card data-track-name="Applied Security & Evals" aria-pressed="false">
+                        <div class="tier-top">
+                            <span class="tier-icon" aria-hidden="true"><svg class="icon" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></svg></span>
+                            <span class="tier-check">Select</span>
+                        </div>
+                        <span class="tier-label">Guardrails &amp; Red-Teaming</span>
+                        <h3>Applied Security &amp; Evals</h3>
+                        <p class="tier-sub">Collaborate on production guardrail stress-testing, evaluation tooling, and multilingual model robustness.</p>
+                        <ul class="tier-list">
+                            <li><b>18-Variant Red-Team Audit:</b> Private stress-test of your guardrail, gateway, or model across code-mixed attacks.</li>
+                            <li><b>Eval Suite Integration:</b> Open-source dataset + payload-delivery judge PR &amp; engineering deep dive.</li>
+                            <li><b>Security Briefing:</b> Private readout for your team or in-person seminar in Montr&eacute;al (Feb 20&ndash;24).</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="support-cta">
+                    <div class="support-cta-info">
+                        <span class="support-cta-title">Selected partnership focus</span>
+                        <div class="track-chips" id="collab-selected-chips">
+                            <span class="track-chip">Ecosystem Sponsorship</span>
+                        </div>
+                    </div>
+                    <div class="support-cta-links">
+                        <a class="pill primary" id="collab-mail-btn" href="mailto:aman.behera.systems@gmail.com?subject=AAAI-27%20Research%20Partnership%20%E2%80%94%20Lost%20in%20Injection">Partner via email &rarr;</a>
+                        <button class="pill pill-btn" type="button" data-copy="aman.behera.systems@gmail.com">Copy email</button>
+                        <a class="pill" href="https://www.linkedin.com/in/aman-behera-" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+                    </div>
+                </div>
+            </section>
+
+            <section class="section" id="citation" aria-labelledby="citation-title">
+                <div class="bib-head">
+                    <h2 id="citation-title">Citation</h2>
+                    <button class="pill pill-btn" type="button" data-copy="#bibtex-code">Copy BibTeX</button>
+                </div>
+                <pre class="bib-box"><code id="bibtex-code">@inproceedings{behera2027lostininjection,
+  title     = {Lost in Injection: Multilingual Attacks on Prompt-Injection Defenses},
+  author    = {Behera, Aman},
+  booktitle = {AAAI-27 Workshop on Security and Privacy Foundations for Large Language Models (SPF-LLM)},
+  year      = {2027},
+  note      = {Oral Presentation, Montr{\'e}al, Canada},
+  url       = {https://openreview.net/forum?id=0I2gLI6Bug}
+}</code></pre>
+            </section>
+        </div>
+
+        <nav class="quicklinks" aria-label="On this page" data-spy>
+            <h2>On this page</h2>
+            <ol>
+                <li><a href="#overview">Overview</a></li>
+                <li><a href="#film">87s Film</a></li>
+                <li><a href="#architecture">Architecture</a></li>
+                <li><a href="#findings">Core findings</a></li>
+                <li><a href="#collaborate">Sponsor &amp; partner</a></li>
+                <li><a href="#citation">Citation</a></li>
+            </ol>
+        </nav>
+    </main>
+
+    <footer class="footer">
+        <div class="footer-inner">
+            <span>&copy; 2026 Aman Behera</span>
+            <a class="spacer" href="mailto:aman.behera.systems@gmail.com"><svg class="icon" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="20" height="16" x="2" y="4" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>Email</a>
+            <a href="https://github.com/beingamanforever" target="_blank" rel="noopener noreferrer"><svg class="icon" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.403 5.403 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65-.17.6-.22 1.23-.15 1.85v4"/><path d="M9 18c-4.51 2-5-2-7-2"/></svg>GitHub</a>
+            <a href="https://www.linkedin.com/in/aman-behera-" target="_blank" rel="noopener noreferrer"><svg class="icon" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/><rect width="4" height="12" x="2" y="9"/><circle cx="4" cy="4" r="2"/></svg>LinkedIn</a>
+            <a href="https://twitter.com/beingamanFF" target="_blank" rel="noopener noreferrer"><svg class="icon" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 4s-.7 2.1-2 3.4c1.6 10-9.4 17.3-18 11.6 2.2.1 4.4-.6 6-2C3 15.5.5 9.6 3 5c2.2 2.6 5.6 4.1 9 4-.9-4.2 4-6.6 7-3.8 1.1 0 3-1.2 3-1.2z"/></svg>Twitter</a>
+            <a href="https://huggingface.co/beingamanforever" target="_blank" rel="noopener noreferrer"><svg class="icon" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M8.5 14.5a4.5 4.5 0 0 0 7 0"/><path d="M9 10h.01M15 10h.01"/></svg>Hugging Face</a>
+        </div>
+        <div class="wordmark-band" aria-hidden="true">
+            <div class="wordmark">
+                <span class="wm scene-1">aman</span>
+                <span class="wm scene-2">aman</span>
+                <span class="wm scene-3">aman</span>
+                <span class="wm scene-4">aman</span>
+            </div>
+        </div>
+    </footer>
+    <button class="to-top" type="button" aria-label="Back to top"><svg class="icon" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m18 15-6-6-6 6"/></svg></button>
+</body>
+</html>

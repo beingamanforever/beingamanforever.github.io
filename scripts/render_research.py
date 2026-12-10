@@ -36,9 +36,11 @@ def pub(entry: dict, compact: bool) -> str:
     picture = (f'<a class="pub-thumb" href="{url}" tabindex="-1" aria-hidden="true"><img src="{src}" alt="" loading="lazy">'
                f'{hover_layer(entry.get("hover", ""))}</a>'
                if src else "")
+    is_external = entry["url"].startswith(("http://", "https://"))
+    ext_attr = ' target="_blank" rel="noopener noreferrer"' if is_external else ""
     links = "".join(
         f'<a href="{html.escape(link["url"], quote=True)}"'
-        + ("" if link["url"].startswith("blog/") else ' target="_blank" rel="noopener noreferrer"')
+        + (' target="_blank" rel="noopener noreferrer"' if link["url"].startswith(("http://", "https://")) else "")
         + f'>{html.escape(link["label"])}</a>'
         for link in entry.get("links", []))
     desc = f'<p class="pub-desc">{html.escape(entry.get("short") or entry["desc"])}</p>'
@@ -46,7 +48,7 @@ def pub(entry: dict, compact: bool) -> str:
                 <article class="pub reveal">
                     {picture}
                     <div class="pub-body">
-                        <h4 class="pub-title"><a href="{url}" target="_blank" rel="noopener noreferrer">{title}</a></h4>
+                        <h4 class="pub-title"><a href="{url}"{ext_attr}>{title}</a></h4>
                         <p class="pub-authors">{authors(entry)}</p>
                         <p class="venue">{html.escape(entry['venue'])}</p>
                         {desc}
